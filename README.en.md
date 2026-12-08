@@ -87,7 +87,7 @@ Uninstalling stops the service and deletes `/etc/config/AdGuardHome`, then signs
   | `mipsel_24kc` | `mipsle_softfloat` | `AdGuardHome_linux_mipsle_softfloat.tar.gz` |
   | `mips_24kc` | `mips_softfloat` | `AdGuardHome_linux_mips_softfloat.tar.gz` |
 
-  Different OpenWrt architectures can share one core file: `aarch64_generic` and `aarch64_cortex-a53` both use the arm64 build, so identical file names are correct. Check the device architecture with `opkg print-architecture`.
+  Different OpenWrt architectures can share one core file: `aarch64_generic` and `aarch64_cortex-a53` both use the arm64 build, so identical file names are correct. Check the device architecture with `opkg print-architecture` (opkg systems) or `apk --print-arch` (apk systems).
 - Downloads and uploads verify the architecture, file type and SHA-256; the update log streams in the page.
 
 ### Manual configuration

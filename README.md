@@ -87,7 +87,7 @@ apk del luci-app-adguardhome        # OpenWrt 25.12+
   | `mipsel_24kc` | `mipsle_softfloat` | `AdGuardHome_linux_mipsle_softfloat.tar.gz` |
   | `mips_24kc` | `mips_softfloat` | `AdGuardHome_linux_mips_softfloat.tar.gz` |
 
-  不同的 OpenWrt 架构可能对应同一个核心文件，例如 `aarch64_generic` 和 `aarch64_cortex-a53` 都使用 arm64 版本，因此它们的文件名相同是正确的。设备架构可以用 `opkg print-architecture` 查看。
+  不同的 OpenWrt 架构可能对应同一个核心文件，例如 `aarch64_generic` 和 `aarch64_cortex-a53` 都使用 arm64 版本，因此它们的文件名相同是正确的。设备架构可以用 `opkg print-architecture`（opkg 系统）或 `apk --print-arch`（apk 系统）查看。
 - 下载与上传都会校验架构、文件类型和 SHA-256；更新日志实时显示。
 
 ### 手动设置
