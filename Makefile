@@ -110,9 +110,18 @@ define Package/luci-app-adguardhome/postrm
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] && exit 0
 
-# opkg calls postrm with "upgrade <version>" during an upgrade and apk uses a
-# separate post-upgrade hook; only purge the configuration on actual removal.
-[ "$$1" = "upgrade" ] && exit 0
+# opkg runs this script as "postrm remove" on removal but also as
+# "postrm upgrade|abort-upgrade|abort-install|disappear ..." while upgrading
+# or rolling a failed install back. apk has separate upgrade hooks and calls
+# this script without arguments. Only purge the configuration in the former
+# case; everything else must keep it.
+case "$$1" in
+	""|remove)
+		;;
+	*)
+		exit 0
+		;;
+esac
 
 # The configuration is registered as a conffile so that upgrades and package
 # reinstalls keep it. Removing the package should leave nothing behind.
