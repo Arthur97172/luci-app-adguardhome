@@ -28,7 +28,7 @@ configured_paths() {
 	workdir="$(uci get AdGuardHome.AdGuardHome.workdir 2>/dev/null)"
 	workdir=${workdir:-/usr/bin/AdGuardHome}
 	configpath="$(uci get AdGuardHome.AdGuardHome.configpath 2>/dev/null)"
-	configpath=${configpath:-/etc/AdGuardHome.yaml}
+	configpath=${configpath:-/etc/AdGuardHome/AdGuardHome.yaml}
 	case "$configpath" in /*) ;; *) configpath="$workdir/$configpath" ;; esac
 }
 

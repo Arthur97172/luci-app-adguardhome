@@ -3,7 +3,6 @@
 'require poll';
 'require rpc';
 'require ui';
-'require view/adguardhome/status as status';
 
 var callHistory = rpc.declare({
 	object: 'luci.adguardhome',
@@ -30,13 +29,11 @@ return view.extend({
 	},
 
 	render: function(initial) {
-		var sharedStatus = status.render();
 		var readonly = !L.hasViewPermission();
 		var history = null;
 		var previousRows = '';
 		var requestNumber = 0;
 		var starting = false;
-		var refreshingCore = false;
 		var actionError = '';
 		var busyMessage = _('Another core task is running. This operation did not start. Try again when it finishes.');
 		var entryButtons = [];
@@ -206,7 +203,6 @@ return view.extend({
 		}
 
 		function show(result) {
-			var wasRunning = history && history.state === 'running';
 			history = result && Array.isArray(result.entries) ? result : null;
 			if (history) {
 				var entries = result.entries;
@@ -232,10 +228,6 @@ return view.extend({
 						text += (text ? ' ' : '') + components.config.missing;
 				}
 				message.textContent = text;
-				if ((wasRunning || refreshingCore) && result.state !== 'running') {
-					refreshingCore = false;
-					sharedStatus.refresh();
-				}
 			} else {
 				empty.hidden = true;
 				message.textContent = _('Unable to read backup history');
@@ -275,8 +267,7 @@ return view.extend({
 						actionError = busyMessage;
 					else
 						throw new Error();
-				} else if (action.indexOf('restore-') === 0)
-					refreshingCore = true;
+				}
 			}).catch(function() {
 				actionError = _('Unable to start backup operation');
 			}).then(function() {
@@ -289,7 +280,6 @@ return view.extend({
 		poll.add(refresh, 3);
 		return E('div', { 'class': 'agh-page' }, [
 			E('link', { 'rel': 'stylesheet', 'href': L.resource('view/adguardhome/compact.css') }),
-			sharedStatus.node,
 			E('section', { 'class': 'cbi-section agh-compact-card agh-backup-card' }, [
 				E('h3', {}, _('Backup history')),
 				E('div', { 'class': 'agh-backup-content' }, [

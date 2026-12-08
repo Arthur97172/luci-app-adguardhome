@@ -250,7 +250,7 @@ agh_reload() {
 
 rm_port53() {
     local configpath
-    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome.yaml"
+    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome/AdGuardHome.yaml"
 
     local AdGuardHome_PORT dnsmasq_port
     AdGuardHome_PORT=$(config_editor "dns.port" "" "$configpath" "1")
@@ -274,7 +274,7 @@ rm_port53() {
 
 use_port53() {
     local configpath
-    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome.yaml"
+    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome/AdGuardHome.yaml"
 
     local AdGuardHome_PORT dnsmasq_port
     AdGuardHome_PORT=$(config_editor "dns.port" "" "$configpath" "1")
@@ -300,7 +300,7 @@ mark_redirect_flag() {
     local enabled="$1" redirect="$2" agh_port="$3"
 
     local configpath
-    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome.yaml"
+    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome/AdGuardHome.yaml"
 
     local flag=0
 
@@ -367,7 +367,7 @@ _do_redirect() (
     enabled="$1"
     AGH_REDIRECT_RELOAD="${2:-$enabled}"
 
-    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome.yaml"
+    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome/AdGuardHome.yaml"
     AdGuardHome_PORT="$(config_editor "dns.port" "" "$configpath" "1")"
     [ -z "$AdGuardHome_PORT" ] && AdGuardHome_PORT="0"
 
@@ -536,7 +536,12 @@ start_service() {
     rm -f /var/run/AdGserverdis 2>/dev/null
     config_load "${CONFIGURATION}"
     config_get hashpass $CONFIGURATION hashpass ""
-    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome.yaml"
+    config_get configpath $CONFIGURATION configpath "/etc/AdGuardHome/AdGuardHome.yaml"
+    # The default config now lives in its own directory; create it before the
+    # core or the password editor has to write the YAML file.
+    case "$configpath" in
+        /*/*) mkdir -p "${configpath%/*}" ;;
+    esac
     if [ -n "$hashpass" ]; then
         config_editor "users.password" "$hashpass" "$configpath"
         uci set $CONFIGURATION.$CONFIGURATION.hashpass=""

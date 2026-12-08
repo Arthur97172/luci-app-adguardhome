@@ -37,7 +37,7 @@ function backupRecord(path) {
 function getBackupHistory() {
 	const conf = cursor();
 	let path = conf.get('AdGuardHome', 'AdGuardHome', 'binpath') || '/opt/AdGuardHome/AdGuardHome';
-	let config = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') || '/etc/AdGuardHome.yaml';
+	let config = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') || '/etc/AdGuardHome/AdGuardHome.yaml';
 	if (substr(config, 0, 1) != '/')
 		config = (conf.get('AdGuardHome', 'AdGuardHome', 'workdir') || '/usr/bin/AdGuardHome') + '/' + config;
 	conf.unload('AdGuardHome');
@@ -274,7 +274,7 @@ return {
 			call: function() {
 				const conf = cursor();
 				const configpath = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') ||
-					'/etc/AdGuardHome.yaml';
+					'/etc/AdGuardHome/AdGuardHome.yaml';
 				conf.unload('AdGuardHome');
 
 				const template = readfile('/usr/share/AdGuardHome/AdGuardHome_template.yaml') || '';
@@ -299,7 +299,7 @@ return {
 
 				const conf = cursor();
 				const configpath = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') ||
-					'/etc/AdGuardHome.yaml';
+					'/etc/AdGuardHome/AdGuardHome.yaml';
 				const binpath = conf.get('AdGuardHome', 'AdGuardHome', 'binpath') ||
 					'/opt/AdGuardHome/AdGuardHome';
 				conf.unload('AdGuardHome');
@@ -315,6 +315,11 @@ return {
 					if (!valid)
 						return { saved: false, reason: 'validation_failed', log: readfile(validationLog) || '' };
 				}
+
+				const parent = dirname(configpath);
+				if (substr(configpath, 0, 1) == '/' && parent != '/' &&
+					stat(parent)?.type != 'directory')
+					mkdir(parent, 0o700);
 
 				if (writefile(configpath, readfile(temporaryConfig) || '') == null)
 					return { saved: false, reason: 'save_failed' };
@@ -335,7 +340,7 @@ return {
 				const binpath = conf.get('AdGuardHome', 'AdGuardHome', 'binpath') ||
 					'/opt/AdGuardHome/AdGuardHome';
 				const configpath = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') ||
-					'/etc/AdGuardHome.yaml';
+					'/etc/AdGuardHome/AdGuardHome.yaml';
 				const result = {
 					core_exists: stat(binpath)?.type == 'file',
 					config_exists: stat(configpath)?.type == 'file',
@@ -429,7 +434,7 @@ return {
 
 				const conf = cursor();
 				const configpath = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') ||
-					'/etc/AdGuardHome.yaml';
+					'/etc/AdGuardHome/AdGuardHome.yaml';
 				if (stat(configpath)?.type != 'file')
 					return { changed: false, reason: 'no_config' };
 

@@ -72,16 +72,12 @@
 	overflow: hidden;
 }
 
-.agh-status-details > summary {
-	display: none;
-}
-
 .agh-badge-row {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
 	gap: 0.6em;
-	padding: 0.6em;
+	padding: 0.55em 0.8em 0.75em;
 }
 
 .agh-badge {
@@ -125,6 +121,10 @@
 }
 
 .agh-status-summary {
+	display: flex;
+	align-items: center;
+	gap: 0.5em;
+	padding: 0.7em 0.8em 0.1em;
 	cursor: pointer;
 	list-style: none;
 	-webkit-tap-highlight-color: transparent;
@@ -135,6 +135,7 @@
 }
 
 .agh-status-caption {
+	font-size: 1.05em;
 	font-weight: 600;
 	color: var(--agh-strong);
 }
@@ -283,11 +284,7 @@
 }
 
 /* The dashboard button gets its own row between the management port and the
-   DNS mode; an empty label keeps it aligned under the port input. */
-.agh-weblink-row .cbi-value-title {
-	padding: 0;
-}
-
+   DNS mode, labelled like the settings around it. */
 .agh-weblink {
 	width: 210px;
 	max-width: 100%;
@@ -791,9 +788,6 @@
 
 @media (max-width: 600px) {
 	.agh-status-summary {
-		display: flex;
-		align-items: center;
-		gap: 0.5em;
 		padding: 0.55em 0.8em;
 		font-size: 0.95em;
 	}
@@ -805,7 +799,7 @@
 	.agh-badge-row {
 		flex-wrap: nowrap;
 		overflow-x: auto;
-		padding: 0.5em 0.65em;
+		padding: 0.5em 0.65em 0.6em;
 		scrollbar-width: none;
 		-webkit-overflow-scrolling: touch;
 	}
@@ -835,9 +829,18 @@
 
 @media (min-width: 601px) {
 	/* A details element left collapsed by a phone rotation must not hide
-	   the status row on wider screens. */
+	   the status row on wider screens. The caption then works as a plain
+	   title: always expanded, no collapse affordance. */
 	.agh-status-details > .agh-badge-row {
 		display: flex;
+	}
+
+	.agh-status-summary {
+		cursor: default;
+	}
+
+	.agh-status-chevron {
+		display: none;
 	}
 }
 
@@ -864,10 +867,6 @@
 
 	.agh-page .cbi-value-description {
 		margin-left: 0;
-	}
-
-	.agh-page .agh-weblink-row .cbi-value-title {
-		display: none;
 	}
 
 	.agh-page .cbi-input-text,

@@ -35,6 +35,9 @@ msgstr ""
 msgid "Browser management port"
 msgstr ""
 
+msgid "Control Panel"
+msgstr ""
+
 msgid "DNS handling mode"
 msgstr ""
 
@@ -582,6 +585,9 @@ msgid "Please add log path in config to enable log"
 msgstr ""
 
 msgid "dellog"
+msgstr ""
+
+msgid "Refresh log"
 msgstr ""
 
 msgid "download log"

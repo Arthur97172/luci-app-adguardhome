@@ -86,6 +86,22 @@ if [ "$$(uci -q get AdGuardHome.AdGuardHome.binpath)" = "$$old_binpath" ] &&
 	uci -q commit AdGuardHome
 fi
 
+# The default YAML location moved to /etc/AdGuardHome/AdGuardHome.yaml. The
+# conffile keeps the old value on upgrade, so move an existing file once and
+# adopt the new default; a customised path is left untouched.
+old_configpath=/etc/AdGuardHome.yaml
+new_configpath=/etc/AdGuardHome/AdGuardHome.yaml
+mkdir -p /etc/AdGuardHome
+if [ "$$(uci -q get AdGuardHome.AdGuardHome.configpath)" = "$$old_configpath" ]; then
+	if [ -f "$$old_configpath" ] && [ ! -e "$$new_configpath" ]; then
+		mv "$$old_configpath" "$$new_configpath"
+	fi
+	if [ ! -f "$$old_configpath" ]; then
+		uci -q set AdGuardHome.AdGuardHome.configpath="$$new_configpath"
+		uci -q commit AdGuardHome
+	fi
+fi
+
 /etc/init.d/AdGuardHome enable >/dev/null 2>&1
 
 enable=$$(uci get AdGuardHome.AdGuardHome.enabled 2>/dev/null)

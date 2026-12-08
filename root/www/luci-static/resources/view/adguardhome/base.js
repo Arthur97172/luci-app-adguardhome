@@ -164,7 +164,7 @@ return view.extend({
 			'configpath',
 			_('Config Path')
 		);
-		o.default = '/etc/AdGuardHome.yaml';
+		o.default = '/etc/AdGuardHome/AdGuardHome.yaml';
 		o.rmempty = false;
 
 		o = s.option(
@@ -418,7 +418,7 @@ return view.extend({
 				// Own row between the port and the DNS mode so the button sits in
 				// the middle of the two settings instead of hugging the port.
 				var linkRow = E('div', { 'class': 'cbi-value agh-weblink-row' }, [
-					E('label', { 'class': 'cbi-value-title', 'aria-hidden': 'true' }),
+					E('label', { 'class': 'cbi-value-title' }, _('Control Panel')),
 					E('div', { 'class': 'cbi-value-field' }, linkWrap)
 				]);
 				var host = window.location.hostname;

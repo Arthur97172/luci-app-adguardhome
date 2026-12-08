@@ -35,6 +35,9 @@ msgstr "启用"
 msgid "Browser management port"
 msgstr "网页管理端口"
 
+msgid "Control Panel"
+msgstr "控制面板"
+
 msgid "DNS handling mode"
 msgstr "DNS 接管方式"
 
@@ -564,7 +567,7 @@ msgstr "取消"
 
 msgctxt "AdGuard Home status"
 msgid "Status"
-msgstr "状态"
+msgstr "运行状态"
 
 msgid "Collecting data..."
 msgstr "获取数据中..."
@@ -583,6 +586,9 @@ msgstr "请在设置中填写日志路径以启用日志"
 
 msgid "dellog"
 msgstr "删除日志"
+
+msgid "Refresh log"
+msgstr "刷新日志"
 
 msgid "download log"
 msgstr "下载日志"

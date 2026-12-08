@@ -1,7 +1,6 @@
 'use strict';
 'require view';
 'require rpc';
-'require view/adguardhome/status as status';
 'require view/adguardhome/theme as theme';
 
 var callManualConfig = rpc.declare({
@@ -92,7 +91,6 @@ return view.extend({
 	},
 
 	render: function(initial) {
-		var sharedStatus = status.render();
 		var config = initial;
 		var showingTemplate = false;
 		var editor;
@@ -197,7 +195,6 @@ return view.extend({
 
 		var page = E('div', { 'class': 'agh-page' }, [
 			E('link', { 'rel': 'stylesheet', 'href': L.resource('view/adguardhome/compact.css') }),
-			sharedStatus.node,
 			E('div', { 'class': 'cbi-section agh-compact-card agh-manual-card' }, [
 				editorWrap,
 				E('div', { 'class': 'agh-manual-toolbar' }, [

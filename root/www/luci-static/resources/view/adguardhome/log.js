@@ -3,7 +3,6 @@
 'require form';
 'require poll';
 'require rpc';
-'require view/adguardhome/status as status';
 
 var callRuntimeLog = rpc.declare({
 	object: 'luci.adguardhome',
@@ -79,7 +78,6 @@ return view.extend({
 		o.rmempty = true;
 
 		return m.render().then(function(settingsNode) {
-			var sharedStatus = status.render();
 			var logLimit = 262144;
 			var content = decodeLog(initialLog).slice(-logLimit);
 			var identity = initialLog.identity || '';
@@ -147,9 +145,43 @@ return view.extend({
 			var clearButton = E('button', {
 				'class': 'btn cbi-button cbi-button-apply', 'type': 'button'
 			}, _('dellog'));
+			var refreshButton = E('button', {
+				'class': 'btn cbi-button', 'type': 'button'
+			}, _('Refresh log'));
 			var downloadButton = E('button', {
 				'class': 'btn cbi-button', 'type': 'button'
 			}, _('download log'));
+			var refreshing = false;
+
+			function refreshLog() {
+				if (refreshing || clearButton.disabled)
+					return Promise.resolve();
+				refreshing = true;
+				refreshButton.disabled = true;
+				var requestGeneration = generation;
+				return callRuntimeLog(offset, identity).then(function(result) {
+					if (requestGeneration !== generation)
+						return;
+					enabled = result.enabled;
+					if (!enabled) {
+						message.textContent = _('Please add log path in config to enable log');
+						return;
+					}
+					message.textContent = '';
+					if (result.reset || result.offset < offset)
+						content = '';
+					offset = result.offset;
+					identity = result.identity || '';
+					content = (content + decodeLog(result)).slice(-logLimit);
+					renderLog();
+				}).catch(function() {
+					if (requestGeneration === generation)
+						message.textContent = _('Status unavailable');
+				}).then(function() {
+					refreshing = false;
+					refreshButton.disabled = false;
+				});
+			}
 			reverseToggle.addEventListener('change', function() {
 				reverse = reverseToggle.checked;
 				renderLog();
@@ -177,6 +209,7 @@ return view.extend({
 				});
 			});
 			downloadButton.addEventListener('click', downloadLog);
+			refreshButton.addEventListener('click', refreshLog);
 
 			var settingsCard = settingsNode.querySelector('.cbi-section');
 			settingsCard.classList.add('agh-compact-card', 'agh-log-view');
@@ -190,7 +223,7 @@ return view.extend({
 					reverseLabel, timeLabel, verboseLabel, verboseMessage, message
 				]),
 				E('div', { 'class': 'agh-log-actions' }, [
-					E('div', { 'class': 'agh-toolbar' }, [clearButton, downloadButton]),
+					E('div', { 'class': 'agh-toolbar' }, [refreshButton, clearButton, downloadButton]),
 					logFileField
 				])
 			]);
@@ -200,7 +233,6 @@ return view.extend({
 			settingsCard.insertBefore(logArea, logControls);
 			var page = E('div', { 'class': 'agh-page' }, [
 				E('link', { 'rel': 'stylesheet', 'href': L.resource('view/adguardhome/compact.css') }),
-				sharedStatus.node,
 				settingsNode
 			]);
 
@@ -210,29 +242,7 @@ return view.extend({
 				message.textContent = _('Please add log path in config to enable log');
 			renderLog();
 
-			poll.add(function() {
-				if (clearButton.disabled)
-					return Promise.resolve();
-				var requestGeneration = generation;
-				return callRuntimeLog(offset, identity).then(function(result) {
-					if (requestGeneration !== generation)
-						return;
-					enabled = result.enabled;
-					if (!enabled) {
-						message.textContent = _('Please add log path in config to enable log');
-						return;
-					}
-					message.textContent = '';
-					if (result.reset || result.offset < offset)
-						content = '';
-					offset = result.offset;
-					identity = result.identity || '';
-					content = (content + decodeLog(result)).slice(-logLimit);
-					renderLog();
-				}).catch(function() {
-					message.textContent = _('Status unavailable');
-				});
-			}, 3);
+			poll.add(refreshLog, 3);
 
 			return page;
 		});
