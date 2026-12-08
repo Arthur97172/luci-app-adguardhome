@@ -15,10 +15,6 @@ PKG_LICENSE:=GPL-3.0-only
 PKG_LICENSE_FILES:=LICENSE
 PKG_MAINTAINER:=Arthur97172 <Arthur97172@users.noreply.github.com>
 
-AGH_RELEASE_REPO:=Arthur97172/luci-app-adguardhome
-export AGH_RELEASE_REPO
-PKG_CONFIG_DEPENDS:=AGH_RELEASE_REPO
-
 PKG_BUILD_DEPENDS:=luci-base/host
 
 include $(INCLUDE_DIR)/package.mk
@@ -27,29 +23,29 @@ define Package/luci-app-adguardhome
 	SECTION:=luci
 	CATEGORY:=LuCI
 	SUBMENU:=3. Applications
-	TITLE:=LuCI app for AdGuardHome
-	PKG_MAINTAINER:=https://github.com/Arthur97172/luci-app-adguardhome
+	TITLE:=LuCI support for AdGuard Home
 	PKGARCH:=all
 	DEPENDS:=+luci-base +rpcd-mod-ucode +ucode-mod-uloop +uclient-fetch +jsonfilter +flock +ca-bundle +!(PACKAGE_libustream-openssl||PACKAGE_libustream-wolfssl):libustream-mbedtls +tar
 endef
 
 define Package/luci-app-adguardhome/description
-	LuCI support for AdGuardHome (nftables-based DNS redirect).
-	This package does NOT include the AdGuardHome core binary.
+	Manage AdGuard Home from LuCI: service settings, core updates,
+	YAML configuration, runtime log and backup/restore.
+	The AdGuard Home core binary is not included.
 endef
 
 define Package/luci-i18n-adguardhome-zh-cn
 	SECTION:=luci
 	CATEGORY:=LuCI
 	HIDDEN:=1
-	TITLE:=AdGuardHome - Simplified Chinese translation
+	TITLE:=AdGuard Home - Simplified Chinese translation
 	PKGARCH:=all
 	DEPENDS:=luci-app-adguardhome
 	DEFAULT:=LUCI_LANG_zh_Hans
 endef
 
 define Package/luci-i18n-adguardhome-zh-cn/description
-	Simplified Chinese translation for luci-app-adguardhome.
+	Simplified Chinese (zh_Hans) translation for luci-app-adguardhome.
 endef
 
 define Build/Prepare
@@ -71,8 +67,8 @@ endef
 
 define Package/luci-i18n-adguardhome-zh-cn/install
 	$(INSTALL_DIR) $(1)/usr/lib/lua/luci/i18n
-	po2lmo $(CURDIR)/po/zh-cn/AdGuardHome.po \
-		$(1)/usr/lib/lua/luci/i18n/AdGuardHome.zh-cn.lmo
+	po2lmo $(CURDIR)/po/zh_Hans/adguardhome.po \
+		$(1)/usr/lib/lua/luci/i18n/adguardhome.zh-cn.lmo
 endef
 
 define Package/luci-app-adguardhome/postinst

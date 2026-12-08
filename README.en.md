@@ -160,7 +160,9 @@ luci-app-adguardhome/
 │   ├── usr/share/luci/menu.d/luci-app-adguardhome.json
 │   ├── usr/share/rpcd/acl.d/luci-app-adguardhome.json
 │   └── etc/init.d/AdGuardHome                    # procd service script
-├── po/zh-cn/AdGuardHome.po
+├── po/
+│   ├── templates/adguardhome.pot     # translation template
+│   └── zh_Hans/adguardhome.po        # Simplified Chinese translation
 ├── scripts/stamp-release.sh
 ├── .github/workflows/build.yml
 ├── README.md / README.en.md
