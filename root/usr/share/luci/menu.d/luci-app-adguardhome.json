@@ -32,7 +32,7 @@
                 }
         },
         "admin/services/AdGuardHome/backup": {
-                "title": "Backup / Restore",
+                "title": "Backup Management",
                 "order": 3,
                 "action": {
                         "type": "view",
@@ -43,7 +43,7 @@
                 }
         },
         "admin/services/AdGuardHome/log": {
-                "title": "Log",
+                "title": "Runtime Log",
                 "order": 4,
                 "action": {
                         "type": "view",

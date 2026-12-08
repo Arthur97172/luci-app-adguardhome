@@ -98,7 +98,8 @@ function getBackupHistory() {
 
 	sort(result.entries, (a, b) => b.created - a.created || (a.id < b.id ? 1 : a.id > b.id ? -1 : 0));
 	const failed = result.state == 'backup_failed' || result.state == 'restore_failed' ||
-		result.state == 'restore_start_failed' || result.state == 'delete_failed';
+		result.state == 'restore_start_failed' || result.state == 'delete_failed' ||
+		result.state == 'clear_failed';
 	const pruneAuto = 'Could not prune the oldest automatic backup.';
 	const pruneManual = 'Could not prune the oldest manual backup.';
 	let warnAuto = automatic > 3, warnManual = manualCores > 5 || manualConfigs > 5;
@@ -409,7 +410,7 @@ return {
 			args: { action: '', backup_id: '' },
 			call: function(request) {
 				const action = request.args.action;
-				if (action == 'backup-core' || action == 'backup-config' || action == 'backup')
+				if (action == 'backup-core' || action == 'backup-config' || action == 'backup' || action == 'clear')
 					return startCoreTask(action);
 				if (action != 'restore-core' && action != 'restore-config' && action != 'restore-both' && action != 'restore' && action != 'delete')
 					return { started: false, reason: 'invalid_action' };

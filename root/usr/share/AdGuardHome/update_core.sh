@@ -315,6 +315,7 @@ run_update() {
 		backup|backup-core|backup-config) outcome=backup_failed ;;
 		restore|restore-core|restore-config|restore-both) outcome=restore_failed ;;
 		delete) outcome=delete_failed ;;
+		clear) outcome=clear_failed ;;
 	esac
 	binpath="$(uci get AdGuardHome.AdGuardHome.binpath 2>/dev/null)"
 	binpath=${binpath:-/usr/bin/AdGuardHome/AdGuardHome}
@@ -329,11 +330,11 @@ run_update() {
 	service_umask="$(umask)"
 	umask 077
 	if [ -e "$pending" ] || [ -L "$pending" ]; then
-		if [ "$1" = delete ]; then
+		case "$1" in delete|clear)
 			outcome=rollback_failed
 			printf '%s\n' 'Finish recovering the interrupted restore before deleting a backup.'
-			return 1
-		fi
+			return 1 ;;
+		esac
 		if ! rollback_restore; then
 			[ "$outcome" = rollback_start_failed ] || printf '%s\n' 'Could not recover the interrupted restore.'
 			return 1
@@ -341,6 +342,7 @@ run_update() {
 	fi
 	case "$1" in
 		delete) delete_snapshot "$2" || { printf '%s\n' 'Failed to delete the selected backup.'; return 1; } ;;
+		clear) clear_snapshots ;;
 		upload) upload_core "$3" ;;
 		backup|backup-core|backup-config|restore|restore-core|restore-config|restore-both) local_core_action "$@" ;;
 		force|'') update_core "$1" ;;

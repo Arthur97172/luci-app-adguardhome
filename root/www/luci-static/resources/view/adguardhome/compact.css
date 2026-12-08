@@ -251,6 +251,19 @@
 	min-width: 0;
 }
 
+.agh-dialog-field {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.3rem;
+	margin: 0.65rem 0;
+}
+
+.agh-dialog-field > select {
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+}
+
 .agh-compact-card .agh-update-options {
 	align-items: center;
 	gap: 0.35rem;
@@ -669,9 +682,26 @@
 	margin: 1.35rem 0 0.2rem;
 }
 
+.agh-backup-footer {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-top: 1rem;
+	padding-top: 0.85rem;
+	border-top: 1px solid rgba(128, 128, 128, 0.15);
+}
+
+.agh-backup-footer > .cbi-button {
+	margin: 0;
+}
+
 @media (max-width: 760px) {
 	.agh-backup-content {
 		padding: 0.75rem;
+	}
+	.agh-backup-footer > .cbi-button {
+		flex: 1 1 10rem;
+		min-width: 0;
 	}
 	.agh-backup-layout {
 		grid-template-columns: [core] minmax(0, 1fr) [config] minmax(0, 1fr) [both] max-content [delete] max-content;

@@ -20,8 +20,8 @@ msgstr ""
 msgid "Base Setting"
 msgstr "基础设置"
 
-msgid "Log"
-msgstr "日志"
+msgid "Runtime Log"
+msgstr "运行日志"
 
 msgid "Basic Settings"
 msgstr "基础设置"
@@ -113,8 +113,8 @@ msgstr "无法上传或安装核心."
 msgid "Another core task is running. This operation did not start. Try again when it finishes."
 msgstr "另一个核心任务正在运行, 本次操作未执行. 请在任务结束后重试."
 
-msgid "Backup / Restore"
-msgstr "备份/恢复"
+msgid "Backup Management"
+msgstr "备份管理"
 
 msgid "Backup history"
 msgstr "备份记录"
@@ -134,6 +134,48 @@ msgstr "删除"
 
 msgid "Delete backup"
 msgstr "删除备份"
+
+msgid "Create backup"
+msgstr "创建备份"
+
+msgid "Manual restore"
+msgstr "手动恢复"
+
+msgid "Clear backups"
+msgstr "清空备份"
+
+msgid "This deletes every backup in the history above, including automatic and legacy backups."
+msgstr "将删除上方记录中的所有备份, 包括自动备份和旧版备份."
+
+msgid "Permanently delete all backups from the router? This cannot be undone."
+msgstr "确定从路由器永久删除所有备份? 此操作不可撤销."
+
+msgid "Permanently delete the selected backup from the router?"
+msgstr "确定从路由器永久删除所选备份?"
+
+msgid "No core or YAML configuration is available to back up."
+msgstr "没有可备份的核心或 YAML 配置."
+
+msgid "No restorable backups."
+msgstr "暂无可恢复的备份."
+
+msgid "Restore from backup"
+msgstr "从备份恢复"
+
+msgid "Select a backup"
+msgstr "选择备份"
+
+msgid "Restore content"
+msgstr "恢复内容"
+
+msgid "Core and configuration"
+msgstr "核心和配置"
+
+msgid "Restore"
+msgstr "恢复"
+
+msgid "The selected backup will be restored. The service will restart if enabled."
+msgstr "将使用所选备份进行恢复. 如果服务已启用, 恢复后会重启服务."
 
 msgid "Permanently delete this backup from the router?"
 msgstr "确定从路由器永久删除这份备份?"
@@ -191,6 +233,9 @@ msgstr "恢复失败"
 
 msgid "Delete failed"
 msgstr "删除失败"
+
+msgid "Clear failed"
+msgstr "清空失败"
 
 msgid "Unable to start backup operation"
 msgstr "无法启动备份管理任务"
@@ -438,6 +483,18 @@ msgstr "已删除备份."
 msgctxt "Core update log"
 msgid "Failed to delete the selected backup."
 msgstr "未能删除所选备份."
+
+msgctxt "Core update log"
+msgid "All backups deleted."
+msgstr "已删除全部备份."
+
+msgctxt "Core update log"
+msgid "Failed to delete the backups."
+msgstr "未能删除全部备份."
+
+msgctxt "Core update log"
+msgid "No backups to delete."
+msgstr "没有可删除的备份."
 
 msgctxt "Core update log"
 msgid "Core and YAML backup saved."

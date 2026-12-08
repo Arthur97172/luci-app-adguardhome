@@ -351,6 +351,31 @@ delete_snapshot() {
 	printf '%s\n' 'Backup deleted.'
 }
 
+clear_snapshots() {
+	local dir id active_yaml
+	if [ ! -e "$history" ] && [ ! -L "$history" ]; then
+		outcome=cleared
+		printf '%s\n' 'No backups to delete.'
+		return 0
+	fi
+	private_dir "$history" || return 1
+	active_yaml="$(active_yaml_path)" || return 1
+	clear_partial_snapshots || return 1
+	for dir in "$history"/[0-9]*; do
+		[ -d "$dir" ] && [ ! -L "$dir" ] || continue
+		id=${dir##*/}
+		valid_snapshot_id "$id" || continue
+		expire_snapshot "$id" || { printf '%s\n' 'Failed to delete the backups.'; return 1; }
+	done
+	if [ -e "$backup" ] || [ -L "$backup" ]; then
+		if load_snapshot legacy core; then
+			delete_snapshot legacy || { printf '%s\n' 'Failed to delete the backups.'; return 1; }
+		fi
+	fi
+	outcome=cleared
+	printf '%s\n' 'All backups deleted.'
+}
+
 stop_live_core() {
 	local pid
 	pid="$(ubus call service list '{"name":"AdGuardHome"}' 2>/dev/null | jsonfilter -e '@.AdGuardHome.instances.instance1.pid')"

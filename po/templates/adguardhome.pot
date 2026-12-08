@@ -20,7 +20,7 @@ msgstr ""
 msgid "Base Setting"
 msgstr ""
 
-msgid "Log"
+msgid "Runtime Log"
 msgstr ""
 
 msgid "Basic Settings"
@@ -113,7 +113,7 @@ msgstr ""
 msgid "Another core task is running. This operation did not start. Try again when it finishes."
 msgstr ""
 
-msgid "Backup / Restore"
+msgid "Backup Management"
 msgstr ""
 
 msgid "Backup history"
@@ -133,6 +133,48 @@ msgid "Delete"
 msgstr ""
 
 msgid "Delete backup"
+msgstr ""
+
+msgid "Create backup"
+msgstr ""
+
+msgid "Manual restore"
+msgstr ""
+
+msgid "Clear backups"
+msgstr ""
+
+msgid "This deletes every backup in the history above, including automatic and legacy backups."
+msgstr ""
+
+msgid "Permanently delete all backups from the router? This cannot be undone."
+msgstr ""
+
+msgid "Permanently delete the selected backup from the router?"
+msgstr ""
+
+msgid "No core or YAML configuration is available to back up."
+msgstr ""
+
+msgid "No restorable backups."
+msgstr ""
+
+msgid "Restore from backup"
+msgstr ""
+
+msgid "Select a backup"
+msgstr ""
+
+msgid "Restore content"
+msgstr ""
+
+msgid "Core and configuration"
+msgstr ""
+
+msgid "Restore"
+msgstr ""
+
+msgid "The selected backup will be restored. The service will restart if enabled."
 msgstr ""
 
 msgid "Permanently delete this backup from the router?"
@@ -190,6 +232,9 @@ msgid "Restore failed"
 msgstr ""
 
 msgid "Delete failed"
+msgstr ""
+
+msgid "Clear failed"
 msgstr ""
 
 msgid "Unable to start backup operation"
@@ -437,6 +482,18 @@ msgstr ""
 
 msgctxt "Core update log"
 msgid "Failed to delete the selected backup."
+msgstr ""
+
+msgctxt "Core update log"
+msgid "All backups deleted."
+msgstr ""
+
+msgctxt "Core update log"
+msgid "Failed to delete the backups."
+msgstr ""
+
+msgctxt "Core update log"
+msgid "No backups to delete."
 msgstr ""
 
 msgctxt "Core update log"

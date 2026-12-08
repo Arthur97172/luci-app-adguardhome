@@ -4,7 +4,7 @@
 
 一个面向 OpenWrt / LuCI 的 AdGuard Home 管理插件：在 LuCI 中完成基础设置、核心更新、YAML 配置编辑、日志查看以及核心 / 配置的备份与恢复。前端使用 LuCI JavaScript 编写，后端是运行在 LuCI ucode 运行时上的 rpcd 模块，配合 BusyBox 工具完成下载、校验和回滚，不依赖 Python，也不依赖外部服务。
 
-插件入口位于 **服务 → AdGuard Home**（`admin/services/AdGuardHome`），包含「基础设置」「手动设置」「备份/恢复」「日志」四个页面。
+插件入口位于 **服务 → AdGuard Home**（`admin/services/AdGuardHome`），包含「基础设置」「手动设置」「备份管理」「运行日志」四个页面。
 
 > 本插件不包含 AdGuard Home 核心二进制文件。可以首次在「基础设置 → 更新核心」中下载官方核心，也可以手动放置或上传核心文件。官方核心项目地址：<https://github.com/AdguardTeam/AdGuardHome>。
 
@@ -93,15 +93,16 @@ apk del luci-app-adguardhome        # OpenWrt 25.12+
 - 可在页面中修改 AdGuard Home 网页登录密码（bcrypt 哈希）。
 - 可切换详细日志（verbose），无需手动编辑配置。
 
-### 备份 / 恢复
+### 备份管理
 
 - 每次核心更新前自动备份核心和 YAML 配置，保留最近 3 份自动备份。
 - 手动核心备份与手动 YAML 备份各保留最近 5 份。
 - 可以单独恢复核心、单独恢复配置，或同时恢复两者。
 - 恢复前校验备份文件和核心版本；服务启动失败时自动回滚到操作前的文件。
 - 支持旧版本插件遗留的核心备份。
+- 页面底部提供「创建备份」「手动恢复」「删除备份」「清空备份」四个快捷操作。
 
-### 日志
+### 运行日志
 
 - 按偏移量增量读取运行日志，页面使用固定内存上限。
 - 支持本地时间转换、逆序显示、详细日志开关、清空和下载。
@@ -122,7 +123,7 @@ apk del luci-app-adguardhome        # OpenWrt 25.12+
 2. 修改后点击「保存并应用」。配置会先校验，再写入并重载服务。
 3. 若提示配置在磁盘上已变化，请先点击「重新载入配置」再保存，避免覆盖他人的修改。
 
-### 备份 / 恢复
+### 备份管理
 
 1. 页面顶部显示当前核心和配置文件是否存在，以及是否有任务正在运行。
 2. 使用「创建核心备份」「创建配置备份」生成手动备份。
@@ -166,7 +167,7 @@ luci-app-adguardhome/
 │   ├── www/luci-static/resources/view/adguardhome/
 │   │   ├── base.js               # 基础设置
 │   │   ├── manual.js             # YAML 编辑
-│   │   ├── backup.js             # 备份 / 恢复
+│   │   ├── backup.js             # 备份管理
 │   │   ├── log.js                # 运行日志
 │   │   ├── status.js             # 共享状态条与版本提示
 │   │   ├── theme.js              # 主题检测

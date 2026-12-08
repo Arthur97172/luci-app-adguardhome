@@ -4,7 +4,7 @@
 
 A LuCI plugin for OpenWrt that manages AdGuard Home: basic settings, core updates, YAML configuration editing, runtime logs, and backup / restore of the core and configuration. The frontend is written in LuCI JavaScript; the backend is an rpcd module running on LuCI's ucode runtime, with BusyBox tools for downloads, verification and rollback. No Python and no external services are required.
 
-The page lives under **Services → AdGuard Home** (`admin/services/AdGuardHome`) and has four pages: **Basic Settings**, **Manual Config**, **Backup / Restore** and **Log**.
+The page lives under **Services → AdGuard Home** (`admin/services/AdGuardHome`) and has four pages: **Basic Settings**, **Manual Config**, **Backup Management** and **Runtime Log**.
 
 > The plugin does not bundle the AdGuard Home core binary. Download the official core from **Basic Settings → Update core**, or place / upload a core file manually. Official core project: <https://github.com/AdguardTeam/AdGuardHome>.
 
@@ -93,15 +93,16 @@ Uninstalling stops the service and deletes `/etc/config/AdGuardHome`, then signs
 - Change the AdGuard Home web password (bcrypt hash) from the page.
 - Toggle verbose logging without editing the configuration by hand.
 
-### Backup / restore
+### Backup management
 
 - Before every core update, the core and YAML configuration are backed up together; the latest 3 automatic backups are kept.
 - The latest 5 manual core backups and 5 manual YAML backups are kept.
 - Restore the core alone, the configuration alone, or both together.
 - Backup files and core versions are verified before restoring; a failed service start rolls back to the previous files.
 - Legacy core backups created by older plugin versions are supported.
+- The bottom of the page offers **Create backup**, **Manual restore**, **Delete backup** and **Clear backups**.
 
-### Log
+### Runtime log
 
 - Reads the runtime log incrementally by offset with a fixed memory bound.
 - Convert timestamps to local time, reverse the output, toggle verbose logging, clear or download the log.
@@ -122,7 +123,7 @@ Uninstalling stops the service and deletes `/etc/config/AdGuardHome`, then signs
 2. Press **Save & Apply**. The configuration is validated, written and the service is reloaded.
 3. If the page reports that the configuration changed on disk, press **Reload Config** before saving so another administrator's changes are not overwritten.
 
-### Backup / restore
+### Backup management
 
 1. The top of the page shows whether the core and configuration exist and whether a task is running.
 2. Use **Create core backup** / **Create configuration backup** to make manual backups.
@@ -165,7 +166,7 @@ luci-app-adguardhome/
 │   ├── www/luci-static/resources/view/adguardhome/
 │   │   ├── base.js               # basic settings
 │   │   ├── manual.js             # YAML editor
-│   │   ├── backup.js             # backup / restore
+│   │   ├── backup.js             # backup management
 │   │   ├── log.js                # runtime log
 │   │   ├── status.js             # shared status bar and release notice
 │   │   ├── theme.js              # theme detection

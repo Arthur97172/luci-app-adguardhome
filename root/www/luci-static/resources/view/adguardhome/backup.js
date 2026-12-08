@@ -55,7 +55,8 @@ return view.extend({
 			rollback_failed: _('Rollback incomplete. The previous files are kept for the next attempt.', 'Core update log'),
 			backup_failed: _('Backup failed'),
 			restore_failed: _('Restore failed'),
-			delete_failed: _('Delete failed')
+			delete_failed: _('Delete failed'),
+			clear_failed: _('Clear failed')
 		};
 		var components = {
 			core: {
@@ -75,6 +76,49 @@ return view.extend({
 				question: _('Restore the core and YAML configuration together from this backup?')
 			}
 		};
+		function entryTime(entry) {
+			var date = new Date(entry.created * 1000);
+			var hasDate = entry.created > 0 && Number.isFinite(date.getTime());
+			return {
+				date: date, hasDate: hasDate,
+				label: hasDate ? formatter.format(date) : _('Time unavailable')
+			};
+		}
+
+		function entryContents(entry) {
+			var contents = [];
+			if (entry.has_core)
+				contents.push(_('Core', 'AdGuard Home status') + (entry.version ? ' ' + entry.version : ''));
+			else if (entry.damaged_core)
+				contents.push(_('Damaged core'));
+			if (entry.has_config)
+				contents.push('YAML');
+			return contents;
+		}
+
+		function entryOption(entry) {
+			return [entryTime(entry).label, sourceLabels[entry.source]].concat(entryContents(entry)).join(' / ');
+		}
+
+		// Prefer a full core + YAML snapshot, then back up whatever exists.
+		function combinedBackupAction() {
+			if (!history)
+				return '';
+			if (history.core_exists && history.config_exists)
+				return 'backup';
+			if (history.core_exists)
+				return 'backup-core';
+			if (history.config_exists)
+				return 'backup-config';
+			return '';
+		}
+
+		function restorableEntries() {
+			return (history && history.entries || []).filter(function(entry) {
+				return entry.has_core || entry.has_config;
+			});
+		}
+
 		function createButton(component) {
 			var action = 'backup-' + component;
 			return E('button', {
@@ -88,6 +132,32 @@ return view.extend({
 		var message = E('span', { 'class': 'agh-backup-status', 'role': 'status' });
 		var list = E('ol', { 'class': 'agh-backup-timeline' });
 		var empty = E('p', { 'class': 'agh-backup-empty' }, _('No backups yet.'));
+		var createBackup = E('button', {
+			'class': 'btn cbi-button cbi-button-apply', 'type': 'button', 'data-action': 'backup',
+			'click': function() {
+				var action = combinedBackupAction();
+				if (action)
+					run(action, '');
+			}
+		}, _('Create backup'));
+		var manualRestore = E('button', {
+			'class': 'btn cbi-button cbi-button-action', 'type': 'button',
+			'click': showRestoreDialog
+		}, _('Manual restore'));
+		var deleteBackupButton = E('button', {
+			'class': 'btn cbi-button cbi-button-remove', 'type': 'button',
+			'click': showDeleteDialog
+		}, _('Delete backup'));
+		var clearBackupsButton = E('button', {
+			'class': 'btn cbi-button cbi-button-remove', 'type': 'button',
+			'click': function() {
+				if (!history || !history.entries || !history.entries.length)
+					return;
+				confirmAction('clear', '', _('Clear backups'),
+					_('This deletes every backup in the history above, including automatic and legacy backups.'),
+					_('Permanently delete all backups from the router? This cannot be undone.'));
+			}
+		}, _('Clear backups'));
 
 		function updateControls() {
 			var writable = !readonly && history != null;
@@ -98,6 +168,15 @@ return view.extend({
 			}
 			setControl(createCore, writable && history.core_exists);
 			setControl(createConfig, writable && history.config_exists);
+			var combined = combinedBackupAction();
+			var restorable = restorableEntries();
+			var entries = history && history.entries || [];
+			setControl(createBackup, writable && combined !== '');
+			createBackup.title = history && !combined ? _('No core or YAML configuration is available to back up.') : '';
+			setControl(manualRestore, writable && restorable.length > 0);
+			manualRestore.title = history && !restorable.length ? _('No restorable backups.') : '';
+			setControl(deleteBackupButton, writable && entries.length > 0);
+			setControl(clearBackupsButton, writable && entries.length > 0);
 			createCore.title = history && !history.core_exists ? components.core.missing : '';
 			createConfig.title = history && !history.config_exists ? components.config.missing : '';
 			entryButtons.forEach(function(button) {
@@ -106,7 +185,7 @@ return view.extend({
 		}
 
 		function confirmAction(action, id, label, description, question) {
-			var buttonClass = action === 'delete' ? 'cbi-button-remove' : 'cbi-button-apply';
+			var buttonClass = action === 'delete' || action === 'clear' ? 'cbi-button-remove' : 'cbi-button-apply';
 			ui.showModal(label, [
 				E('p', {}, [description]),
 				E('p', {}, [question]),
@@ -116,6 +195,75 @@ return view.extend({
 						ui.hideModal();
 						run(action, id);
 					} }, label)
+				])
+			]);
+		}
+
+		function showRestoreDialog() {
+			var entries = restorableEntries();
+			if (!entries.length)
+				return;
+			var selected = E('select', { 'class': 'cbi-input-select' }, entries.map(function(entry) {
+				return E('option', { 'value': entry.id }, entryOption(entry));
+			}));
+			var scope = E('select', { 'class': 'cbi-input-select' });
+			function fillScopes() {
+				var entry = entries[selected.selectedIndex];
+				var options = [];
+				if (entry.has_core && entry.has_config)
+					options.push([ 'restore-both', _('Core and configuration') ]);
+				if (entry.has_core)
+					options.push([ 'restore-core', components.core.restore ]);
+				if (entry.has_config)
+					options.push([ 'restore-config', components.config.restore ]);
+				scope.replaceChildren(...options.map(function(option) {
+					return E('option', { 'value': option[0] }, option[1]);
+				}));
+			}
+			fillScopes();
+			selected.addEventListener('change', fillScopes);
+			ui.showModal(_('Restore from backup'), [
+				E('label', { 'class': 'agh-dialog-field' }, [
+					E('span', {}, _('Select a backup')),
+					selected
+				]),
+				E('label', { 'class': 'agh-dialog-field' }, [
+					E('span', {}, _('Restore content')),
+					scope
+				]),
+				E('p', {}, _('The selected backup will be restored. The service will restart if enabled.')),
+				E('div', { 'class': 'right' }, [
+					E('button', { 'class': 'btn', 'type': 'button', 'click': ui.hideModal }, _('Cancel')), ' ',
+					E('button', { 'class': 'btn cbi-button cbi-button-apply', 'type': 'button', 'click': function() {
+						var entry = entries[selected.selectedIndex];
+						var action = scope.value;
+						ui.hideModal();
+						run(action, entry.id);
+					} }, _('Restore'))
+				])
+			]);
+		}
+
+		function showDeleteDialog() {
+			var entries = history && history.entries || [];
+			if (!entries.length)
+				return;
+			var selected = E('select', { 'class': 'cbi-input-select' }, entries.map(function(entry) {
+				return E('option', { 'value': entry.id }, entryOption(entry));
+			}));
+			ui.showModal(_('Delete backup'), [
+				E('label', { 'class': 'agh-dialog-field' }, [
+					E('span', {}, _('Select a backup')),
+					selected
+				]),
+				E('p', {}, _('Permanently delete the selected backup from the router?')),
+				E('div', { 'class': 'right' }, [
+					E('button', { 'class': 'btn', 'type': 'button', 'click': ui.hideModal }, _('Cancel')), ' ',
+					E('button', { 'class': 'btn cbi-button cbi-button-remove', 'type': 'button', 'click': function() {
+						var id = entries[selected.selectedIndex].id;
+						ui.hideModal();
+						run('delete', id);
+					} }, _('Delete', 'AdGuard Home backup'))
 				])
 			]);
 		}
@@ -137,20 +285,16 @@ return view.extend({
 		}
 
 		function renderEntry(entry) {
-			var date = new Date(entry.created * 1000);
-			var hasDate = entry.created > 0 && Number.isFinite(date.getTime());
-			var timeLabel = hasDate ? formatter.format(date) : _('Time unavailable');
-			var contents = [];
+			var time = entryTime(entry);
+			var date = time.date;
+			var hasDate = time.hasDate;
+			var timeLabel = time.label;
+			var contents = entryContents(entry);
 			var actions = [];
-			if (entry.has_core) {
-				contents.push(_('Core', 'AdGuard Home status') + (entry.version ? ' ' + entry.version : ''));
+			if (entry.has_core)
 				actions.push(restoreButton(entry, timeLabel, 'core'));
-			} else if (entry.damaged_core)
-				contents.push(_('Damaged core'));
-			if (entry.has_config) {
-				contents.push('YAML');
+			if (entry.has_config)
 				actions.push(restoreButton(entry, timeLabel, 'config'));
-			}
 			if (entry.has_core && entry.has_config)
 				actions.push(restoreButton(entry, timeLabel, 'both'));
 			var deleteButton = E('button', {
@@ -273,7 +417,10 @@ return view.extend({
 						E('div', { 'class': 'agh-backup-row agh-backup-toolbar' }, [createCore, createConfig]),
 						list
 					]),
-					empty
+					empty,
+					E('div', { 'class': 'agh-backup-footer' }, [
+						createBackup, manualRestore, deleteBackupButton, clearBackupsButton
+					])
 				])
 			])
 		]);
