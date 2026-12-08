@@ -358,13 +358,15 @@
 	margin-top: 0.5em;
 }
 
-/* Put the log file caption and its input on the left edge, aligned with
-   the buttons above instead of the theme's right-aligned label column. */
+/* Keep the log file caption and its input on one line, left aligned with
+   the buttons above instead of the theme's right-aligned label column.
+   The input keeps the theme's default width so it matches the fields on
+   the other pages. */
 .agh-log-actions .cbi-value {
 	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 0.25em;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.25em 0.5em;
 	margin: 0.6em 0 0;
 	padding: 0;
 	line-height: 1.5;
@@ -378,16 +380,11 @@
 }
 
 .agh-page .agh-log-actions .cbi-value-field {
-	flex: none;
-	width: 100%;
+	flex: 0 1 auto;
+	width: auto;
+	min-width: 0;
 	margin: 0;
 	padding: 0;
-}
-
-.agh-page .agh-log-actions .cbi-value-field input[type="text"] {
-	width: 100%;
-	max-width: 40rem;
-	box-sizing: border-box;
 }
 
 .agh-manual-toolbar {

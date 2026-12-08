@@ -75,13 +75,19 @@ apk del luci-app-adguardhome        # OpenWrt 25.12+
 - 自动查询 AdGuard Home 官方最新版本，校验设备架构并下载对应 `.tar.gz`。
 - 更新前自动备份当前核心和 YAML 配置；安装失败或服务无法启动时自动回滚。
 - 「强制更新」可在核心损坏或版本异常时重新安装。
-- 「手动上传」支持官方 Linux 二进制或 `.tar.gz` 压缩包（最大 128 MiB），可选填写 SHA-256 校验值。手动下载核心时，请从 [AdGuardHome Releases](https://github.com/AdguardTeam/AdGuardHome/releases) 选择与设备架构对应的文件：
+- 「手动上传」支持官方 Linux 二进制或 `.tar.gz` 压缩包（最大 128 MiB），可选填写 SHA-256 校验值。手动下载核心时，请从 [AdGuardHome Releases](https://github.com/AdguardTeam/AdGuardHome/releases) 选择与设备架构对应的文件。OpenWrt 的架构名和 AdGuard Home 发布包的架构名不一致，对应关系如下：
 
-  | 平台 / 架构 | 需要下载的核心文件 |
-  | --- | --- |
-  | `x86_64` | `AdGuardHome_linux_amd64.tar.gz` |
-  | `aarch64_generic` | `AdGuardHome_linux_arm64.tar.gz` |
-  | `aarch64_cortex-a53` | `AdGuardHome_linux_arm64.tar.gz` |
+  | OpenWrt 架构 | AdGuard 架构 | 需要下载的核心文件 |
+  | --- | --- | --- |
+  | `x86_64` | `amd64` | `AdGuardHome_linux_amd64.tar.gz` |
+  | `aarch64_generic` | `arm64` | `AdGuardHome_linux_arm64.tar.gz` |
+  | `aarch64_cortex-a53` | `arm64` | `AdGuardHome_linux_arm64.tar.gz` |
+  | `aarch64_cortex-a72` | `arm64` | `AdGuardHome_linux_arm64.tar.gz` |
+  | `arm_cortex-a7_neon-vfpv4` | `armv7` | `AdGuardHome_linux_armv7.tar.gz` |
+  | `mipsel_24kc` | `mipsle_softfloat` | `AdGuardHome_linux_mipsle_softfloat.tar.gz` |
+  | `mips_24kc` | `mips_softfloat` | `AdGuardHome_linux_mips_softfloat.tar.gz` |
+
+  不同的 OpenWrt 架构可能对应同一个核心文件，例如 `aarch64_generic` 和 `aarch64_cortex-a53` 都使用 arm64 版本，因此它们的文件名相同是正确的。设备架构可以用 `opkg print-architecture` 查看。
 - 下载与上传都会校验架构、文件类型和 SHA-256；更新日志实时显示。
 
 ### 手动设置

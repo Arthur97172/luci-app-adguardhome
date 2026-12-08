@@ -75,13 +75,19 @@ Uninstalling stops the service and deletes `/etc/config/AdGuardHome`, then signs
 - Checks the latest official AdGuard Home release, verifies the device architecture and downloads the matching `.tar.gz`.
 - Backs up the current core and YAML configuration before updating; rolls back automatically if installation or service startup fails.
 - **Force update** reinstalls the core when it is damaged or reports an unexpected version.
-- **Upload core** accepts the official Linux binary or `.tar.gz` archive (up to 128 MiB), with an optional SHA-256 digest. When downloading a core manually, pick the file matching the device architecture from [AdGuardHome Releases](https://github.com/AdguardTeam/AdGuardHome/releases):
+- **Upload core** accepts the official Linux binary or `.tar.gz` archive (up to 128 MiB), with an optional SHA-256 digest. When downloading a core manually, pick the file matching the device architecture from [AdGuardHome Releases](https://github.com/AdguardTeam/AdGuardHome/releases). OpenWrt architecture names differ from the ones AdGuard Home uses in its release assets; the mapping is:
 
-  | Platform / architecture | Core file to download |
-  | --- | --- |
-  | `x86_64` | `AdGuardHome_linux_amd64.tar.gz` |
-  | `aarch64_generic` | `AdGuardHome_linux_arm64.tar.gz` |
-  | `aarch64_cortex-a53` | `AdGuardHome_linux_arm64.tar.gz` |
+  | OpenWrt architecture | AdGuard architecture | Core file to download |
+  | --- | --- | --- |
+  | `x86_64` | `amd64` | `AdGuardHome_linux_amd64.tar.gz` |
+  | `aarch64_generic` | `arm64` | `AdGuardHome_linux_arm64.tar.gz` |
+  | `aarch64_cortex-a53` | `arm64` | `AdGuardHome_linux_arm64.tar.gz` |
+  | `aarch64_cortex-a72` | `arm64` | `AdGuardHome_linux_arm64.tar.gz` |
+  | `arm_cortex-a7_neon-vfpv4` | `armv7` | `AdGuardHome_linux_armv7.tar.gz` |
+  | `mipsel_24kc` | `mipsle_softfloat` | `AdGuardHome_linux_mipsle_softfloat.tar.gz` |
+  | `mips_24kc` | `mips_softfloat` | `AdGuardHome_linux_mips_softfloat.tar.gz` |
+
+  Different OpenWrt architectures can share one core file: `aarch64_generic` and `aarch64_cortex-a53` both use the arm64 build, so identical file names are correct. Check the device architecture with `opkg print-architecture`.
 - Downloads and uploads verify the architecture, file type and SHA-256; the update log streams in the page.
 
 ### Manual configuration
