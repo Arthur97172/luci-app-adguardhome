@@ -135,12 +135,6 @@ msgstr ""
 msgid "Delete backup"
 msgstr ""
 
-msgid "Create backup"
-msgstr ""
-
-msgid "Manual restore"
-msgstr ""
-
 msgid "Clear backups"
 msgstr ""
 
@@ -148,33 +142,6 @@ msgid "This deletes every backup in the history above, including automatic and l
 msgstr ""
 
 msgid "Permanently delete all backups from the router? This cannot be undone."
-msgstr ""
-
-msgid "Permanently delete the selected backup from the router?"
-msgstr ""
-
-msgid "No core or YAML configuration is available to back up."
-msgstr ""
-
-msgid "No restorable backups."
-msgstr ""
-
-msgid "Restore from backup"
-msgstr ""
-
-msgid "Select a backup"
-msgstr ""
-
-msgid "Restore content"
-msgstr ""
-
-msgid "Core and configuration"
-msgstr ""
-
-msgid "Restore"
-msgstr ""
-
-msgid "The selected backup will be restored. The service will restart if enabled."
 msgstr ""
 
 msgid "Permanently delete this backup from the router?"

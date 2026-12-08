@@ -407,14 +407,20 @@ return view.extend({
 			node.insertBefore(sharedStatus.node, node.firstChild);
 
 			var portInput = node.querySelector('[data-name="httpport"] input');
-			var portField = node.querySelector('[data-name="httpport"] .cbi-value-field');
-			if (portInput && portField) {
+			var portRow = node.querySelector('[data-name="httpport"]');
+			if (portInput && portRow) {
 				var webLink = E('input', {
 					'type': 'button',
 					'class': 'cbi-button agh-weblink',
 					'value': _('AdGuardHome Web')
 				});
 				var linkWrap = E('div', { 'class': 'agh-weblink-wrap' }, webLink);
+				// Own row between the port and the DNS mode so the button sits in
+				// the middle of the two settings instead of hugging the port.
+				var linkRow = E('div', { 'class': 'cbi-value agh-weblink-row' }, [
+					E('label', { 'class': 'cbi-value-title', 'aria-hidden': 'true' }),
+					E('div', { 'class': 'cbi-value-field' }, linkWrap)
+				]);
 				var host = window.location.hostname;
 				if (host.indexOf(':') >= 0 && host.charAt(0) !== '[')
 					host = '[' + host + ']';
@@ -426,10 +432,10 @@ return view.extend({
 					webLink.onclick = valid ? function() {
 						window.open('http://' + host + ':' + port + '/');
 					} : null;
-					webLink.hidden = !valid;
+					linkRow.hidden = !valid;
 				}
 
-				portField.appendChild(linkWrap);
+				portRow.parentNode.insertBefore(linkRow, portRow.nextSibling);
 				portInput.addEventListener('input', updateWebLink);
 				updateWebLink();
 			}

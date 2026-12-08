@@ -96,29 +96,6 @@ return view.extend({
 			return contents;
 		}
 
-		function entryOption(entry) {
-			return [entryTime(entry).label, sourceLabels[entry.source]].concat(entryContents(entry)).join(' / ');
-		}
-
-		// Prefer a full core + YAML snapshot, then back up whatever exists.
-		function combinedBackupAction() {
-			if (!history)
-				return '';
-			if (history.core_exists && history.config_exists)
-				return 'backup';
-			if (history.core_exists)
-				return 'backup-core';
-			if (history.config_exists)
-				return 'backup-config';
-			return '';
-		}
-
-		function restorableEntries() {
-			return (history && history.entries || []).filter(function(entry) {
-				return entry.has_core || entry.has_config;
-			});
-		}
-
 		function createButton(component) {
 			var action = 'backup-' + component;
 			return E('button', {
@@ -132,22 +109,6 @@ return view.extend({
 		var message = E('span', { 'class': 'agh-backup-status', 'role': 'status' });
 		var list = E('ol', { 'class': 'agh-backup-timeline' });
 		var empty = E('p', { 'class': 'agh-backup-empty' }, _('No backups yet.'));
-		var createBackup = E('button', {
-			'class': 'btn cbi-button cbi-button-apply', 'type': 'button', 'data-action': 'backup',
-			'click': function() {
-				var action = combinedBackupAction();
-				if (action)
-					run(action, '');
-			}
-		}, _('Create backup'));
-		var manualRestore = E('button', {
-			'class': 'btn cbi-button cbi-button-action', 'type': 'button',
-			'click': showRestoreDialog
-		}, _('Manual restore'));
-		var deleteBackupButton = E('button', {
-			'class': 'btn cbi-button cbi-button-remove', 'type': 'button',
-			'click': showDeleteDialog
-		}, _('Delete backup'));
 		var clearBackupsButton = E('button', {
 			'class': 'btn cbi-button cbi-button-remove', 'type': 'button',
 			'click': function() {
@@ -168,14 +129,7 @@ return view.extend({
 			}
 			setControl(createCore, writable && history.core_exists);
 			setControl(createConfig, writable && history.config_exists);
-			var combined = combinedBackupAction();
-			var restorable = restorableEntries();
 			var entries = history && history.entries || [];
-			setControl(createBackup, writable && combined !== '');
-			createBackup.title = history && !combined ? _('No core or YAML configuration is available to back up.') : '';
-			setControl(manualRestore, writable && restorable.length > 0);
-			manualRestore.title = history && !restorable.length ? _('No restorable backups.') : '';
-			setControl(deleteBackupButton, writable && entries.length > 0);
 			setControl(clearBackupsButton, writable && entries.length > 0);
 			createCore.title = history && !history.core_exists ? components.core.missing : '';
 			createConfig.title = history && !history.config_exists ? components.config.missing : '';
@@ -195,75 +149,6 @@ return view.extend({
 						ui.hideModal();
 						run(action, id);
 					} }, label)
-				])
-			]);
-		}
-
-		function showRestoreDialog() {
-			var entries = restorableEntries();
-			if (!entries.length)
-				return;
-			var selected = E('select', { 'class': 'cbi-input-select' }, entries.map(function(entry) {
-				return E('option', { 'value': entry.id }, entryOption(entry));
-			}));
-			var scope = E('select', { 'class': 'cbi-input-select' });
-			function fillScopes() {
-				var entry = entries[selected.selectedIndex];
-				var options = [];
-				if (entry.has_core && entry.has_config)
-					options.push([ 'restore-both', _('Core and configuration') ]);
-				if (entry.has_core)
-					options.push([ 'restore-core', components.core.restore ]);
-				if (entry.has_config)
-					options.push([ 'restore-config', components.config.restore ]);
-				scope.replaceChildren(...options.map(function(option) {
-					return E('option', { 'value': option[0] }, option[1]);
-				}));
-			}
-			fillScopes();
-			selected.addEventListener('change', fillScopes);
-			ui.showModal(_('Restore from backup'), [
-				E('label', { 'class': 'agh-dialog-field' }, [
-					E('span', {}, _('Select a backup')),
-					selected
-				]),
-				E('label', { 'class': 'agh-dialog-field' }, [
-					E('span', {}, _('Restore content')),
-					scope
-				]),
-				E('p', {}, _('The selected backup will be restored. The service will restart if enabled.')),
-				E('div', { 'class': 'right' }, [
-					E('button', { 'class': 'btn', 'type': 'button', 'click': ui.hideModal }, _('Cancel')), ' ',
-					E('button', { 'class': 'btn cbi-button cbi-button-apply', 'type': 'button', 'click': function() {
-						var entry = entries[selected.selectedIndex];
-						var action = scope.value;
-						ui.hideModal();
-						run(action, entry.id);
-					} }, _('Restore'))
-				])
-			]);
-		}
-
-		function showDeleteDialog() {
-			var entries = history && history.entries || [];
-			if (!entries.length)
-				return;
-			var selected = E('select', { 'class': 'cbi-input-select' }, entries.map(function(entry) {
-				return E('option', { 'value': entry.id }, entryOption(entry));
-			}));
-			ui.showModal(_('Delete backup'), [
-				E('label', { 'class': 'agh-dialog-field' }, [
-					E('span', {}, _('Select a backup')),
-					selected
-				]),
-				E('p', {}, _('Permanently delete the selected backup from the router?')),
-				E('div', { 'class': 'right' }, [
-					E('button', { 'class': 'btn', 'type': 'button', 'click': ui.hideModal }, _('Cancel')), ' ',
-					E('button', { 'class': 'btn cbi-button cbi-button-remove', 'type': 'button', 'click': function() {
-						var id = entries[selected.selectedIndex].id;
-						ui.hideModal();
-						run('delete', id);
-					} }, _('Delete', 'AdGuard Home backup'))
 				])
 			]);
 		}
@@ -414,13 +299,10 @@ return view.extend({
 						message
 					]),
 					E('div', { 'class': 'agh-backup-layout' }, [
-						E('div', { 'class': 'agh-backup-row agh-backup-toolbar' }, [createCore, createConfig]),
+						E('div', { 'class': 'agh-backup-row agh-backup-toolbar' }, [createCore, createConfig, clearBackupsButton]),
 						list
 					]),
-					empty,
-					E('div', { 'class': 'agh-backup-footer' }, [
-						createBackup, manualRestore, deleteBackupButton, clearBackupsButton
-					])
+					empty
 				])
 			])
 		]);

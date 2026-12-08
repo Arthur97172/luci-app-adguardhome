@@ -106,7 +106,7 @@ Uninstalling stops the service and deletes `/etc/config/AdGuardHome`, then signs
 - Restore the core alone, the configuration alone, or both together.
 - Backup files and core versions are verified before restoring; a failed service start rolls back to the previous files.
 - Legacy core backups created by older plugin versions are supported.
-- The bottom of the page offers **Create backup**, **Manual restore**, **Delete backup** and **Clear backups**.
+- **Clear backups** sits after **Create configuration backup** and deletes every backup at once.
 
 ### Runtime log
 
@@ -132,7 +132,7 @@ Uninstalling stops the service and deletes `/etc/config/AdGuardHome`, then signs
 ### Backup management
 
 1. The top of the page shows whether the core and configuration exist and whether a task is running.
-2. Use **Create core backup** / **Create configuration backup** to make manual backups.
+2. Use **Create core backup** / **Create configuration backup** to make manual backups. **Clear backups** deletes every backup and cannot be undone.
 3. Restore the core, configuration or both from the timeline. Deleting a backup cannot be undone.
 
 ## Interface
