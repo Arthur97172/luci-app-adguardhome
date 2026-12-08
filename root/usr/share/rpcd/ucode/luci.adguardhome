@@ -36,7 +36,7 @@ function backupRecord(path) {
 
 function getBackupHistory() {
 	const conf = cursor();
-	let path = conf.get('AdGuardHome', 'AdGuardHome', 'binpath') || '/usr/bin/AdGuardHome/AdGuardHome';
+	let path = conf.get('AdGuardHome', 'AdGuardHome', 'binpath') || '/opt/AdGuardHome/AdGuardHome';
 	let config = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') || '/etc/AdGuardHome.yaml';
 	if (substr(config, 0, 1) != '/')
 		config = (conf.get('AdGuardHome', 'AdGuardHome', 'workdir') || '/usr/bin/AdGuardHome') + '/' + config;
@@ -258,7 +258,7 @@ return {
 					enabled: option('enabled', '0') == '1',
 					applied_mode: option('old_redirect', 'none'),
 					applied_enabled: option('old_enabled', '0') == '1',
-					binpath: option('binpath', '/usr/bin/AdGuardHome/AdGuardHome'),
+					binpath: option('binpath', '/opt/AdGuardHome/AdGuardHome'),
 					redirected: trim(readfile('/var/run/AdGredir') || '') == '1'
 				};
 				conf.unload('AdGuardHome');
@@ -301,7 +301,7 @@ return {
 				const configpath = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') ||
 					'/etc/AdGuardHome.yaml';
 				const binpath = conf.get('AdGuardHome', 'AdGuardHome', 'binpath') ||
-					'/usr/bin/AdGuardHome/AdGuardHome';
+					'/opt/AdGuardHome/AdGuardHome';
 				conf.unload('AdGuardHome');
 
 				const temporaryConfig = '/tmp/AdGuardHometmpconfig.yaml';
@@ -333,7 +333,7 @@ return {
 			call: function() {
 				const conf = cursor();
 				const binpath = conf.get('AdGuardHome', 'AdGuardHome', 'binpath') ||
-					'/usr/bin/AdGuardHome/AdGuardHome';
+					'/opt/AdGuardHome/AdGuardHome';
 				const configpath = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') ||
 					'/etc/AdGuardHome.yaml';
 				const result = {

@@ -75,6 +75,17 @@ define Package/luci-app-adguardhome/postinst
 #!/bin/sh
 [ -n "$${IPKG_INSTROOT}" ] && exit 0
 
+# The default core location moved from /usr/bin/AdGuardHome to /opt/AdGuardHome.
+# A conffile keeps the old path on upgrade, so rewrite it while no core has been
+# installed at either location; an existing installation keeps working as is.
+old_binpath=/usr/bin/AdGuardHome/AdGuardHome
+new_binpath=/opt/AdGuardHome/AdGuardHome
+if [ "$$(uci -q get AdGuardHome.AdGuardHome.binpath)" = "$$old_binpath" ] &&
+   [ ! -e "$$old_binpath" ] && [ ! -e "$$new_binpath" ]; then
+	uci -q set AdGuardHome.AdGuardHome.binpath="$$new_binpath"
+	uci -q commit AdGuardHome
+fi
+
 /etc/init.d/AdGuardHome enable >/dev/null 2>&1
 
 enable=$$(uci get AdGuardHome.AdGuardHome.enabled 2>/dev/null)
@@ -112,13 +123,11 @@ define Package/luci-app-adguardhome/postrm
 
 # opkg runs this script as "postrm remove" on removal but also as
 # "postrm upgrade|abort-upgrade|abort-install|disappear ..." while upgrading
-# or rolling a failed install back. apk has separate upgrade hooks and calls
-# this script without arguments. Only purge the configuration in the former
-# case; everything else must keep it.
+# or rolling a failed install back. apk registers it as post-deinstall, which
+# only runs on real removal and passes the package version as the argument.
+# Only the opkg upgrade/rollback cases must keep the configuration.
 case "$$1" in
-	""|remove)
-		;;
-	*)
+	upgrade|abort-upgrade|abort-install|disappear)
 		exit 0
 		;;
 esac
@@ -126,6 +135,7 @@ esac
 # The configuration is registered as a conffile so that upgrades and package
 # reinstalls keep it. Removing the package should leave nothing behind.
 rm -f /etc/config/AdGuardHome /etc/config/AdGuardHome-opkg
+rm -f /etc/config/AdGuardHome.apk-new
 
 # Drop the cached LuCI menus so the Services entry disappears immediately.
 rm -f /tmp/luci-indexcache /tmp/luci-indexcache.*
@@ -133,8 +143,10 @@ rm -f /tmp/luci-modulecache/*
 
 # Invalidate every rpcd session. The browser is signed out on its next request
 # and returns to the login page instead of showing a broken menu entry.
-if command -v ubus >/dev/null 2>&1; then
-	ubus call session list 2>/dev/null |
+ubus_bin=$$(command -v ubus 2>/dev/null)
+[ -n "$$ubus_bin" ] || [ ! -x /sbin/ubus ] || ubus_bin=/sbin/ubus
+if [ -n "$$ubus_bin" ]; then
+	"$$ubus_bin" call session list 2>/dev/null |
 		sed -n 's/.*"ubus_rpc_session"[[:space:]]*:[[:space:]]*"\([0-9a-fA-F]\{32\}\)".*/\1/p' |
 		sort -u |
 		while read -r sid; do
@@ -143,7 +155,7 @@ if command -v ubus >/dev/null 2>&1; then
 					continue
 					;;
 			esac
-			ubus call session destroy "{\"ubus_rpc_session\":\"$$sid\"}" >/dev/null 2>&1
+			"$$ubus_bin" call session destroy "{\"ubus_rpc_session\":\"$$sid\"}" >/dev/null 2>&1
 		done
 fi
 

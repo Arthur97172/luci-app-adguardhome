@@ -156,7 +156,7 @@ return view.extend({
 			'binpath',
 			_('Bin Path')
 		);
-		o.default = '/usr/bin/AdGuardHome/AdGuardHome';
+		o.default = '/opt/AdGuardHome/AdGuardHome';
 		o.rmempty = false;
 
 		o = s.option(
