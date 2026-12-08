@@ -50,6 +50,15 @@ make package/luci-app-adguardhome/compile V=s
 
 编译产物位于 `bin/packages/<架构>/base/` 目录下。
 
+### 卸载
+
+```sh
+opkg remove luci-app-adguardhome    # OpenWrt 24.10 及更早
+apk del luci-app-adguardhome        # OpenWrt 25.12+
+```
+
+卸载时会停止服务并删除 `/etc/config/AdGuardHome`，同时注销所有 LuCI 会话（浏览器会回到登录页）。升级和重装不会删除该配置。已安装的 AdGuard Home 核心、YAML 配置和备份文件不会被删除，如需清理请手动删除。
+
 ## 功能
 
 ### 基础设置

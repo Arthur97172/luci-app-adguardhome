@@ -50,6 +50,15 @@ make package/luci-app-adguardhome/compile V=s
 
 The package is written to `bin/packages/<arch>/base/`.
 
+### Uninstall
+
+```sh
+opkg remove luci-app-adguardhome    # OpenWrt 24.10 and earlier
+apk del luci-app-adguardhome        # OpenWrt 25.12+
+```
+
+Uninstalling stops the service and deletes `/etc/config/AdGuardHome`, then signs out every LuCI session (the browser returns to the login page). Upgrades and reinstalls keep the configuration. The installed AdGuard Home core, YAML configuration and backups are not removed; delete them manually if needed.
+
 ## Features
 
 ### Basic settings

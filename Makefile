@@ -106,6 +106,41 @@ fi
 exit 0
 endef
 
+define Package/luci-app-adguardhome/postrm
+#!/bin/sh
+[ -n "$${IPKG_INSTROOT}" ] && exit 0
+
+# opkg calls postrm with "upgrade <version>" during an upgrade and apk uses a
+# separate post-upgrade hook; only purge the configuration on actual removal.
+[ "$$1" = "upgrade" ] && exit 0
+
+# The configuration is registered as a conffile so that upgrades and package
+# reinstalls keep it. Removing the package should leave nothing behind.
+rm -f /etc/config/AdGuardHome /etc/config/AdGuardHome-opkg
+
+# Drop the cached LuCI menus so the Services entry disappears immediately.
+rm -f /tmp/luci-indexcache /tmp/luci-indexcache.*
+rm -f /tmp/luci-modulecache/*
+
+# Invalidate every rpcd session. The browser is signed out on its next request
+# and returns to the login page instead of showing a broken menu entry.
+if command -v ubus >/dev/null 2>&1; then
+	ubus call session list 2>/dev/null |
+		sed -n 's/.*"ubus_rpc_session"[[:space:]]*:[[:space:]]*"\([0-9a-fA-F]\{32\}\)".*/\1/p' |
+		sort -u |
+		while read -r sid; do
+			case "$$sid" in
+				00000000000000000000000000000000|"")
+					continue
+					;;
+			esac
+			ubus call session destroy "{\"ubus_rpc_session\":\"$$sid\"}" >/dev/null 2>&1
+		done
+fi
+
+exit 0
+endef
+
 $(eval $(call BuildPackage,luci-app-adguardhome))
 
 $(eval $(call BuildPackage,luci-i18n-adguardhome-zh-cn))
