@@ -6,7 +6,7 @@ A LuCI plugin for OpenWrt that manages AdGuard Home: basic settings, core update
 
 The page lives under **Services → AdGuard Home** (`admin/services/AdGuardHome`) and has four pages: **Basic Settings**, **Manual Config**, **Backup / Restore** and **Log**.
 
-> The plugin does not bundle the AdGuard Home core binary. Download the official core from **Basic Settings → Update core**, or place / upload a core file manually.
+> The plugin does not bundle the AdGuard Home core binary. Download the official core from **Basic Settings → Update core**, or place / upload a core file manually. Official core project: <https://github.com/AdguardTeam/AdGuardHome>.
 
 ## Installation
 
@@ -66,7 +66,13 @@ The package is written to `bin/packages/<arch>/base/`.
 - Checks the latest official AdGuard Home release, verifies the device architecture and downloads the matching `.tar.gz`.
 - Backs up the current core and YAML configuration before updating; rolls back automatically if installation or service startup fails.
 - **Force update** reinstalls the core when it is damaged or reports an unexpected version.
-- **Upload core** accepts the official Linux binary or `.tar.gz` archive (up to 128 MiB), with an optional SHA-256 digest.
+- **Upload core** accepts the official Linux binary or `.tar.gz` archive (up to 128 MiB), with an optional SHA-256 digest. When downloading a core manually, pick the file matching the device architecture from [AdGuardHome Releases](https://github.com/AdguardTeam/AdGuardHome/releases):
+
+  | Platform / architecture | Core file to download |
+  | --- | --- |
+  | `x86_64` | `AdGuardHome_linux_amd64.tar.gz` |
+  | `aarch64_generic` | `AdGuardHome_linux_arm64.tar.gz` |
+  | `aarch64_cortex-a53` | `AdGuardHome_linux_arm64.tar.gz` |
 - Downloads and uploads verify the architecture, file type and SHA-256; the update log streams in the page.
 
 ### Manual configuration

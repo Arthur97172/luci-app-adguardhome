@@ -262,8 +262,11 @@
 
 .agh-compact-card .agh-update-options input[type="checkbox"] {
 	position: static;
+	top: auto;
+	right: auto;
 	flex: 0 0 auto;
 	margin: 0;
+	vertical-align: middle;
 }
 
 .agh-compact-card textarea.agh-update-log {
@@ -320,10 +323,58 @@
 	gap: 0.35em;
 }
 
+/* Argon offsets checkboxes that sit inside a label (`position: relative;
+   top: 0.4rem`), which puts them below the caption. Reset the theme offset
+   so the box and its text share a baseline in every theme. */
+.agh-page .agh-toggle-label > input[type="checkbox"] {
+	position: static;
+	top: auto;
+	right: auto;
+	margin: 0;
+	vertical-align: middle;
+}
+
 .agh-toggle {
 	margin: 0;
 	height: auto;
 	flex: none;
+}
+
+/* Space between the toggle row and the log actions below it. */
+.agh-log-actions {
+	margin-top: 0.5em;
+}
+
+/* Put the log file caption and its input on the left edge, aligned with
+   the buttons above instead of the theme's right-aligned label column. */
+.agh-log-actions .cbi-value {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 0.25em;
+	margin: 0.6em 0 0;
+	padding: 0;
+	line-height: 1.5;
+}
+
+.agh-page .agh-log-actions .cbi-value-title {
+	flex: none;
+	width: auto;
+	padding: 0;
+	text-align: left;
+}
+
+.agh-page .agh-log-actions .cbi-value-field {
+	flex: none;
+	width: 100%;
+	margin: 0;
+	padding: 0;
+}
+
+.agh-page .agh-log-actions .cbi-value-field input[type="text"] {
+	width: 100%;
+	max-width: 40rem;
+	box-sizing: border-box;
 }
 
 .agh-manual-toolbar {

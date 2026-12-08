@@ -6,7 +6,7 @@
 
 插件入口位于 **服务 → AdGuard Home**（`admin/services/AdGuardHome`），包含「基础设置」「手动设置」「备份/恢复」「日志」四个页面。
 
-> 本插件不包含 AdGuard Home 核心二进制文件。可以首次在「基础设置 → 更新核心」中下载官方核心，也可以手动放置或上传核心文件。
+> 本插件不包含 AdGuard Home 核心二进制文件。可以首次在「基础设置 → 更新核心」中下载官方核心，也可以手动放置或上传核心文件。官方核心项目地址：<https://github.com/AdguardTeam/AdGuardHome>。
 
 ## 安装
 
@@ -66,7 +66,13 @@ make package/luci-app-adguardhome/compile V=s
 - 自动查询 AdGuard Home 官方最新版本，校验设备架构并下载对应 `.tar.gz`。
 - 更新前自动备份当前核心和 YAML 配置；安装失败或服务无法启动时自动回滚。
 - 「强制更新」可在核心损坏或版本异常时重新安装。
-- 「手动上传」支持官方 Linux 二进制或 `.tar.gz` 压缩包（最大 128 MiB），可选填写 SHA-256 校验值。
+- 「手动上传」支持官方 Linux 二进制或 `.tar.gz` 压缩包（最大 128 MiB），可选填写 SHA-256 校验值。手动下载核心时，请从 [AdGuardHome Releases](https://github.com/AdguardTeam/AdGuardHome/releases) 选择与设备架构对应的文件：
+
+  | 平台 / 架构 | 需要下载的核心文件 |
+  | --- | --- |
+  | `x86_64` | `AdGuardHome_linux_amd64.tar.gz` |
+  | `aarch64_generic` | `AdGuardHome_linux_arm64.tar.gz` |
+  | `aarch64_cortex-a53` | `AdGuardHome_linux_arm64.tar.gz` |
 - 下载与上传都会校验架构、文件类型和 SHA-256；更新日志实时显示。
 
 ### 手动设置
