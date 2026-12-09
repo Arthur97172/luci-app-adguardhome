@@ -320,7 +320,7 @@
 	height: 10rem;
 	min-height: 6rem;
 	box-sizing: border-box;
-	resize: vertical;
+	resize: none;
 	margin: 0.35rem 0 0;
 }
 
