@@ -179,6 +179,7 @@ return baseclass.extend({
 	render: function(options) {
 		theme.start();
 		var onState = options && options.onState;
+		var actions = options && options.actions;
 		var coreLabel = _('Core version');
 		var coreBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
 		var pluginBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, pluginVersion);
@@ -208,6 +209,7 @@ return baseclass.extend({
 		var summary = E('summary', { 'class': 'agh-status-summary' }, [
 			E('span', { 'class': 'agh-status-caption' }, _('Status', 'AdGuard Home status')),
 			versionParts(pluginVersion) ? getReleaseBadge() : '',
+			actions && actions.length ? E('span', { 'class': 'agh-status-actions' }, actions) : '',
 			E('span', { 'class': 'agh-status-chevron', 'aria-hidden': 'true' }, '')
 		]);
 		var details = E('details', { 'class': 'agh-status-details', 'open': 'open' }, [summary, rows]);

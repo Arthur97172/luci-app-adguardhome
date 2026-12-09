@@ -63,30 +63,6 @@
 	padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
-/* Page-level toolbar, aligned to the top right of the tab content. */
-.agh-page-header {
-	display: flex;
-	align-items: center;
-	justify-content: flex-end;
-	gap: 0.65rem;
-	margin: 0 0 0.65rem;
-}
-
-.agh-page-header > .btn {
-	width: auto;
-	flex: 0 0 auto;
-	margin: 0;
-	border: 1px solid var(--agh-border-strong);
-	background: var(--agh-bg);
-	color: var(--agh-text);
-}
-
-.agh-page-header > .btn:hover,
-.agh-page-header > .btn:focus-visible {
-	border-color: var(--agh-accent);
-	color: var(--agh-accent);
-}
-
 /* ------------------------------------------------------------------ */
 /* status header                                                       */
 /* ------------------------------------------------------------------ */
@@ -183,6 +159,37 @@
 	font-size: 1.05em;
 	font-weight: 600;
 	color: var(--agh-strong);
+}
+
+/* Header actions sit at the right edge of the card title row. */
+.agh-status-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	margin-left: auto;
+}
+
+.agh-status-actions + .agh-status-chevron {
+	margin-left: 0;
+}
+
+.agh-status-actions .btn {
+	width: auto;
+	flex: 0 0 auto;
+	margin: 0;
+	padding: 0.25em 0.7em;
+	font-size: 0.82em;
+	font-weight: 600;
+	line-height: 1.5;
+	border: 1px solid var(--agh-border-strong);
+	background: var(--agh-bg);
+	color: var(--agh-text);
+}
+
+.agh-status-actions .btn:hover,
+.agh-status-actions .btn:focus-visible {
+	border-color: var(--agh-accent);
+	color: var(--agh-accent);
 }
 
 .agh-status-chevron {

@@ -120,12 +120,24 @@ return view.extend({
 
 		updateServiceButtons();
 
+		var refreshButton = E('button', {
+			'class': 'btn cbi-button agh-refresh', 'type': 'button'
+		}, _('Refresh'));
+		refreshButton.addEventListener('click', function(ev) {
+			// The button sits inside the collapsible status header; keep the
+			// card open and just reload the page.
+			ev.preventDefault();
+			ev.stopPropagation();
+			window.location.reload();
+		});
+
 		statusView = status.render({
 			onState: function(info, running) {
 				serviceState.info = info;
 				serviceState.running = running;
 				updateServiceButtons();
-			}
+			},
+			actions: [refreshButton]
 		});
 
 		var updateButton = E('button', {
@@ -345,12 +357,6 @@ return view.extend({
 
 		return E('div', { 'class': 'agh-page agh-overview' }, [
 			E('link', { 'rel': 'stylesheet', 'href': L.resource('view/adguardhome/compact.css') }),
-			E('div', { 'class': 'agh-page-header' }, [
-				E('button', {
-					'class': 'btn cbi-button', 'type': 'button',
-					'click': function() { window.location.reload(); }
-				}, _('Refresh'))
-			]),
 			statusView.node,
 			E('div', { 'class': 'agh-overview-grid' }, [
 				E('section', { 'class': 'cbi-section agh-compact-card agh-service-card' }, [
