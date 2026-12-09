@@ -131,10 +131,6 @@ msgstr ""
 msgid "Create configuration backup"
 msgstr ""
 
-msgctxt "AdGuard Home backup"
-msgid "Delete"
-msgstr ""
-
 msgid "Delete backup"
 msgstr ""
 
@@ -159,10 +155,10 @@ msgstr ""
 msgid "Legacy backup"
 msgstr ""
 
-msgid "Restore core"
+msgid "Restore core backup"
 msgstr ""
 
-msgid "Restore configuration"
+msgid "Restore configuration backup"
 msgstr ""
 
 msgid "Restore both"

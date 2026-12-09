@@ -58,13 +58,13 @@ return view.extend({
 		var components = {
 			core: {
 				create: _('Create core backup'),
-				restore: _('Restore core'),
+				restore: _('Restore core backup'),
 				missing: _('No core is installed.'),
 				question: _('Restore the core from this backup?')
 			},
 			config: {
 				create: _('Create configuration backup'),
-				restore: _('Restore configuration'),
+				restore: _('Restore configuration backup'),
 				missing: _('The YAML configuration file is missing.'),
 				question: _('Restore the YAML configuration from this backup?')
 			},
@@ -186,9 +186,9 @@ return view.extend({
 					confirmAction('delete', entry.id, _('Delete backup'), description,
 						_('Permanently delete this backup from the router?'));
 				}
-			}, _('Delete', 'AdGuard Home backup'));
+			}, _('Delete backup'));
 			entryButtons.push(deleteButton);
-			return E('li', { 'class': 'agh-backup-entry agh-backup-row' }, [
+			return E('li', { 'class': 'agh-backup-entry' }, [
 				E('div', { 'class': 'agh-backup-info' }, [
 					E('div', { 'class': 'agh-backup-entry-header' }, [
 						E('time', hasDate ? { 'datetime': date.toISOString() } : {}, [timeLabel]),
@@ -198,7 +198,7 @@ return view.extend({
 						return E('span', { 'class': 'agh-backup-file' }, [file]);
 					}))
 				]),
-				...actions, deleteButton
+				E('div', { 'class': 'agh-backup-actions' }, [...actions, deleteButton])
 			]);
 		}
 
@@ -288,11 +288,9 @@ return view.extend({
 							_('Before a core update, the core and YAML configuration are backed up together. The latest 3 automatic backups, 5 manual core backups, and 5 manual YAML backups are kept.')),
 						message
 					]),
-					E('div', { 'class': 'agh-backup-layout' }, [
-						E('div', { 'class': 'agh-backup-row agh-backup-toolbar' }, [createCore, createConfig, clearBackupsButton]),
-						list
-					]),
-					empty
+					E('div', { 'class': 'agh-backup-layout' }, [list]),
+					empty,
+					E('div', { 'class': 'agh-backup-toolbar' }, [createCore, createConfig, clearBackupsButton])
 				])
 			])
 		]);

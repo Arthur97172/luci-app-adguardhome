@@ -131,10 +131,6 @@ msgstr "创建核心备份"
 msgid "Create configuration backup"
 msgstr "创建配置备份"
 
-msgctxt "AdGuard Home backup"
-msgid "Delete"
-msgstr "删除"
-
 msgid "Delete backup"
 msgstr "删除备份"
 
@@ -159,11 +155,11 @@ msgstr "手动备份"
 msgid "Legacy backup"
 msgstr "旧版备份"
 
-msgid "Restore core"
-msgstr "恢复核心"
+msgid "Restore core backup"
+msgstr "恢复核心备份"
 
-msgid "Restore configuration"
-msgstr "恢复配置"
+msgid "Restore configuration backup"
+msgstr "恢复配置备份"
 
 msgid "Restore both"
 msgstr "同时恢复"

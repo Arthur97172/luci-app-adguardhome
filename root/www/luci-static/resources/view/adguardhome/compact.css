@@ -313,10 +313,10 @@
 .agh-log-view textarea.agh-log-area {
 	display: block;
 	width: 100%;
-	height: clamp(12rem, 32vh, 20rem);
+	height: clamp(18rem, 55vh, 34rem);
 	min-height: 10rem;
 	box-sizing: border-box;
-	resize: vertical;
+	resize: none;
 	margin: 0 0 0.6em;
 }
 
@@ -511,89 +511,84 @@
 }
 
 .agh-backup-layout {
-	display: grid;
-	grid-template-columns: fit-content(32rem) [core] minmax(0, 1fr) [config] minmax(0, 1fr) [both] max-content [delete] max-content;
-	width: max-content;
-	max-width: 100%;
 	margin-top: 0.65rem;
-	column-gap: 0.65rem;
 }
 
-.agh-backup-row,
-.agh-backup-layout > .agh-backup-timeline {
+.agh-backup-timeline {
 	display: grid;
-	grid-column: 1 / -1;
-	grid-template-columns: subgrid;
-}
-
-.agh-backup-content .agh-backup-row {
-	align-items: center;
-	padding-left: 1.4rem;
-}
-
-.agh-backup-row > [data-action$="-core"] {
-	grid-column: core;
-}
-
-.agh-backup-row > [data-action$="-config"] {
-	grid-column: config;
-}
-
-.agh-backup-row > [data-action="restore-both"] {
-	grid-column: both;
-}
-
-.agh-backup-row > [data-action="delete"] {
-	grid-column: delete;
-}
-
-.agh-backup-row > .agh-backup-unavailable {
-	visibility: hidden;
-}
-
-.agh-backup-row > .cbi-button:disabled {
-	filter: grayscale(1);
-	cursor: not-allowed;
-}
-
-.agh-backup-row > .cbi-button {
-	width: 100%;
-	min-width: 0;
-	margin: 0;
-	box-sizing: border-box;
-	white-space: normal;
-	overflow-wrap: anywhere;
-	align-self: stretch;
-}
-
-/* The toolbar buttons keep their natural width instead of the timeline
-   columns, so the labels stay on one line and follow each other in order. */
-.agh-backup-content .agh-backup-row.agh-backup-toolbar {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	gap: 0.5rem;
-}
-
-.agh-backup-toolbar > .cbi-button {
-	width: auto;
-	flex: 0 1 auto;
-	align-self: center;
-}
-
-.agh-backup-layout > .agh-backup-timeline {
+	grid-template-columns: minmax(0, 1fr) max-content;
+	column-gap: 0.65rem;
 	list-style: none;
 	margin: 0.45rem 0 0;
 	padding: 0;
 }
 
-.agh-backup-layout > .agh-backup-timeline:empty {
+.agh-backup-timeline:empty {
 	display: none;
 }
 
+/* The create/clear buttons sit at the bottom of the card, left aligned. */
+.agh-backup-toolbar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.5rem;
+	margin-top: 0.9rem;
+}
+
+.agh-backup-toolbar > .cbi-button {
+	width: auto;
+	flex: 0 1 auto;
+	margin: 0;
+}
+
+/* A button that is not offered takes no room, so the following button moves
+   directly behind the previous visible one. */
+.agh-backup-toolbar > .agh-backup-unavailable {
+	display: none;
+}
+
+/* Every row starts its actions at the same offset, which keeps the restore
+   buttons of core-only and config-only backups in one column. */
+.agh-backup-actions {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-start;
+	gap: 0.5rem;
+	min-width: 0;
+}
+
+.agh-backup-actions > .cbi-button {
+	width: auto;
+	flex: 0 0 auto;
+	margin: 0;
+	white-space: nowrap;
+}
+
+.agh-backup-actions > .agh-backup-unavailable {
+	visibility: hidden;
+}
+
+/* Keep the destructive action at the right edge, aligned across rows. */
+.agh-backup-actions > [data-action="delete"] {
+	margin-left: auto;
+}
+
+.agh-backup-actions > .cbi-button:disabled {
+	filter: grayscale(1);
+	cursor: not-allowed;
+}
+
 .agh-backup-entry {
+	display: grid;
+	grid-column: 1 / -1;
+	grid-template-columns: subgrid;
+	align-items: center;
+	gap: 0.55rem 0.65rem;
 	position: relative;
-	padding: 0.55rem 0;
+	padding: 0.55rem 0 0.55rem 1.4rem;
 	list-style: none;
 }
 
@@ -890,6 +885,32 @@
 
 	.agh-config-actions > .btn {
 		flex: 1 1 auto;
+	}
+}
+
+/* Backup rows stack on narrow screens and on phones in landscape, where the
+   theme switches to its mobile layout because of the device width. The
+   actions then use their natural width and wrap instead of being squeezed
+   into the record columns. */
+@media (max-width: 640px), screen and (max-device-width: 600px) {
+	.agh-backup-timeline {
+		display: block;
+	}
+
+	.agh-backup-entry {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.35rem 0.5rem;
+	}
+
+	.agh-backup-info {
+		flex: 1 1 100%;
+	}
+
+	.agh-backup-actions {
+		flex: 1 1 100%;
+		flex-wrap: wrap;
 	}
 }
 
