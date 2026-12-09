@@ -343,21 +343,23 @@ return view.extend({
 		forceButton.addEventListener('click', function() { return startUpdate(true); });
 		poll.add(refreshUpdate, 3);
 
-		return E('div', { 'class': 'agh-page' }, [
+		return E('div', { 'class': 'agh-page agh-overview' }, [
 			E('link', { 'rel': 'stylesheet', 'href': L.resource('view/adguardhome/compact.css') }),
 			statusView.node,
-			E('section', { 'class': 'cbi-section agh-compact-card agh-service-card' }, [
-				E('h3', {}, _('Service Control')),
-				E('div', { 'class': 'agh-card-content' }, [
-					E('div', { 'class': 'agh-service-controls' }, [startButton, stopButton, restartButton]),
-					serviceMessage
-				])
-			]),
-			E('section', { 'class': 'cbi-section agh-compact-card agh-ops-card' }, [
-				E('h3', {}, _('Core Operations')),
-				E('div', { 'class': 'agh-card-content' }, [
-					E('div', { 'class': 'agh-toolbar' }, [updateButton, forceButton, uploadButton, updateMessage]),
-					logOptions, updateLog
+			E('div', { 'class': 'agh-overview-grid' }, [
+				E('section', { 'class': 'cbi-section agh-compact-card agh-service-card' }, [
+					E('h3', {}, _('Service Control')),
+					E('div', { 'class': 'agh-card-content' }, [
+						E('div', { 'class': 'agh-service-controls' }, [startButton, stopButton, restartButton]),
+						serviceMessage
+					])
+				]),
+				E('section', { 'class': 'cbi-section agh-compact-card agh-ops-card' }, [
+					E('h3', {}, _('Core Operations')),
+					E('div', { 'class': 'agh-card-content' }, [
+						E('div', { 'class': 'agh-toolbar' }, [updateButton, forceButton, uploadButton, updateMessage]),
+						logOptions, updateLog
+					])
 				])
 			])
 		]);

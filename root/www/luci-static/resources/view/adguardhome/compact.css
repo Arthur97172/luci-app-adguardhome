@@ -324,6 +324,133 @@
 	margin: 0.6rem 0 0;
 }
 
+/* ------------------------------------------------------------------ */
+/* overview layout                                                      */
+/* ------------------------------------------------------------------ */
+
+.agh-overview .agh-status-card,
+.agh-overview .agh-compact-card {
+	border: 1px solid var(--agh-border);
+	border-radius: 16px;
+	background: var(--agh-bg);
+	box-shadow: var(--agh-shadow);
+	overflow: hidden;
+}
+
+.agh-overview .agh-status-card {
+	margin-bottom: 0.9rem;
+}
+
+.agh-overview .agh-compact-card > h3 {
+	display: flex;
+	align-items: center;
+	gap: 0.55em;
+	margin: 0;
+	padding: 1rem 1.25rem 0;
+	font-size: 1rem;
+	font-weight: 600;
+	line-height: 1.4;
+	color: var(--agh-strong);
+}
+
+.agh-overview .agh-compact-card > h3::before {
+	content: '';
+	flex: none;
+	width: 0.22rem;
+	height: 1.05em;
+	border-radius: 999px;
+	background: var(--agh-accent);
+}
+
+.agh-overview-grid {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr);
+	gap: 0.9rem;
+	align-items: start;
+}
+
+.agh-overview .agh-status-summary {
+	padding: 0.95em 1.1em 0.35em;
+}
+
+.agh-overview .agh-status-caption {
+	font-size: 1.05rem;
+}
+
+.agh-overview .agh-status-rows {
+	gap: 0;
+	padding: 0.35em 1.1em 1em;
+}
+
+.agh-overview .agh-status-row {
+	display: grid;
+	grid-template-columns: 8em minmax(0, 1fr);
+	align-items: center;
+	gap: 0.45em 1em;
+	padding: 0.6em 0;
+	border-top: 1px solid var(--agh-border);
+}
+
+.agh-overview .agh-status-row:first-child {
+	border-top: 0;
+}
+
+.agh-overview .agh-status-label {
+	font-size: 0.8rem;
+	font-weight: 500;
+	color: var(--agh-muted);
+	overflow-wrap: anywhere;
+}
+
+.agh-overview .agh-status-value {
+	justify-content: flex-start;
+}
+
+.agh-overview .agh-badge {
+	border-color: transparent;
+	padding: 0.3em 0.75em;
+	font-size: 0.82rem;
+}
+
+.agh-overview .agh-service-controls {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.agh-overview .agh-service-controls > .btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 2.4em;
+	padding: 0.55em 0.75em;
+	font-weight: 600;
+}
+
+.agh-overview .agh-weblink {
+	width: auto;
+	max-width: 100%;
+	padding: 0.35em 0.9em;
+}
+
+@media (min-width: 900px) {
+	.agh-overview-grid {
+		grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
+		gap: 1rem;
+	}
+}
+
+@media (max-width: 480px) {
+	.agh-overview .agh-service-controls {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.agh-overview .agh-status-row {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 0.2em;
+	}
+}
+
 /* The dashboard button sits in the control panel row of the status card. */
 .agh-weblink {
 	width: 210px;
