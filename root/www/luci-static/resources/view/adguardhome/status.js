@@ -208,6 +208,13 @@ return baseclass.extend({
 		if (narrow && narrow.addEventListener)
 			narrow.addEventListener('change', syncCollapsed);
 
+		// On wider screens the caption is a plain title, not a collapse control;
+		// the badges stay visible through the CSS regardless of the open state.
+		summary.addEventListener('click', function(event) {
+			if (!narrow || !narrow.matches)
+				event.preventDefault();
+		});
+
 		function setBadge(badge, label, state) {
 			badge.textContent = label;
 			badge.className = 'agh-badge ' + (
