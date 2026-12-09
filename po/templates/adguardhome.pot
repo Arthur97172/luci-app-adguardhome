@@ -38,6 +38,9 @@ msgstr ""
 msgid "Control Panel port"
 msgstr ""
 
+msgid "Config File"
+msgstr ""
+
 msgid "DNS handling mode"
 msgstr ""
 
@@ -547,6 +550,9 @@ msgid "no core"
 msgstr ""
 
 msgid "no config"
+msgstr ""
+
+msgid "config file exists"
 msgstr ""
 
 msgid "RUNNING"

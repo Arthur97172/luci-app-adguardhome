@@ -38,6 +38,9 @@ msgstr "控制面板"
 msgid "Control Panel port"
 msgstr "控制面板端口"
 
+msgid "Config File"
+msgstr "配置文件"
+
 msgid "DNS handling mode"
 msgstr "DNS 接管方式"
 
@@ -548,6 +551,9 @@ msgstr "没有核心"
 
 msgid "no config"
 msgstr "没有配置文件"
+
+msgid "config file exists"
+msgstr "已配置"
 
 msgid "RUNNING"
 msgstr "运行中"

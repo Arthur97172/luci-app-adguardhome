@@ -416,8 +416,11 @@ return {
 				const conf = cursor();
 				const binpath = conf.get('AdGuardHome', 'AdGuardHome', 'binpath') ||
 					'/opt/AdGuardHome/AdGuardHome';
-				const configpath = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') ||
+				let configpath = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') ||
 					'/etc/AdGuardHome/AdGuardHome.yaml';
+				if (substr(configpath, 0, 1) != '/')
+					configpath = (conf.get('AdGuardHome', 'AdGuardHome', 'workdir') ||
+						'/usr/bin/AdGuardHome') + '/' + configpath;
 				const result = {
 					core_exists: stat(binpath)?.type == 'file',
 					config_exists: stat(configpath)?.type == 'file',

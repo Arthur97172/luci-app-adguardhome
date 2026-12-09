@@ -189,6 +189,7 @@ return baseclass.extend({
 			'class': 'btn cbi-button agh-weblink', 'type': 'button', 'disabled': 'disabled'
 		}, _('AdGuardHome Web'));
 		var portBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, '3000');
+		var configBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
 
 		// Every item gets its own titled line so the overview reads top to bottom.
 		function statusRow(label, value) {
@@ -203,7 +204,8 @@ return baseclass.extend({
 			statusRow(_('Service status'), serviceBadge),
 			statusRow(_('DNS handling mode'), redirectBadge),
 			statusRow(_('Control Panel port'), portBadge),
-			statusRow(_('Control Panel'), webButton)
+			statusRow(_('Control Panel'), webButton),
+			statusRow(_('Config File'), configBadge)
 		]);
 
 		var summary = E('summary', { 'class': 'agh-status-summary' }, [
@@ -264,12 +266,16 @@ return baseclass.extend({
 					setBadge(coreBadge, _('no core'), false);
 				else if (!info.version)
 					setBadge(coreBadge, _('core error'), false);
-				else if (!info.config_exists)
-					setBadge(coreBadge, info.version + ' (' + _('no config') + ')', false);
 				else
 					setBadge(coreBadge, info.version, true);
+
+				if (info.config_exists)
+					setBadge(configBadge, _('config file exists'), true);
+				else
+					setBadge(configBadge, _('no config'), false);
 			}).catch(function() {
 				setBadge(coreBadge, _('Status unavailable'), null);
+				setBadge(configBadge, _('Status unavailable'), null);
 			});
 		}
 
