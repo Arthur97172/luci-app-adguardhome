@@ -11,14 +11,38 @@ var callInterfaces = rpc.declare({
 	reject: true
 });
 
+var callRedirectStatus = rpc.declare({
+	object: 'luci.adguardhome',
+	method: 'getRedirectStatus',
+	expect: { '': {} },
+	reject: true
+});
+
+var callSetWebPort = rpc.declare({
+	object: 'luci.adguardhome',
+	method: 'setWebPort',
+	params: [ 'port' ],
+	expect: { '': {} },
+	reject: true
+});
+
 return view.extend({
 	load: function() {
-		return callInterfaces().catch(function() { return { interfaces: [] }; });
+		return Promise.all([
+			callInterfaces().catch(function() { return { interfaces: [] }; }),
+			callRedirectStatus().catch(function() { return {}; })
+		]).then(function(results) {
+			return {
+				interfaces: results[0].interfaces || [],
+				httpport: results[1].httpport || ''
+			};
+		});
 	},
 
 	render: function(data) {
 		let m, s, o;
 		var interfaces = data.interfaces || [];
+		var effectivePort = data.httpport || '';
 
 		m = new form.Map('AdGuardHome');
 
@@ -52,6 +76,19 @@ return view.extend({
 		o.placeholder = '3000';
 		o.default = '3000';
 		o.rmempty = false;
+		if (effectivePort) {
+			// Show the port AdGuard Home actually uses; its setup wizard and web
+			// UI store the listening port in the YAML configuration.
+			o.cfgvalue = function() { return effectivePort; };
+		}
+		var writePort = o.write;
+		o.write = function(section_id, value) {
+			writePort.call(this, section_id, value);
+			effectivePort = value;
+			// Keep the YAML listener in sync so AdGuard Home and LuCI agree
+			// after the form is applied.
+			return callSetWebPort(value).catch(function() {});
+		};
 
 		o = s.option(
 			form.ListValue,

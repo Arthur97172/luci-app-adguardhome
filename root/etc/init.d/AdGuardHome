@@ -573,7 +573,7 @@ start_service() {
             ln -s /tmp/sessions.db "$workdir/data/sessions.db" 2>/dev/null
         fi
     fi
-    local web_config web_host httpport
+    local web_config web_host web_port httpport
     config_get binpath $CONFIGURATION binpath "/opt/AdGuardHome/AdGuardHome"
 
     mkdir -p "${binpath%/*}"
@@ -586,13 +586,29 @@ start_service() {
     fi
 
     set -- "$binpath" -c "$configpath" -w "$workdir"
+    case "$configpath" in
+        /*) web_config="$configpath" ;;
+        *) web_config="$workdir/$configpath" ;;
+    esac
     config_get httpport $CONFIGURATION httpport 3000
+    if [ -f "$web_config" ]; then
+        # The AdGuard Home setup wizard and web UI change the port in the YAML
+        # configuration. Follow it so the LuCI field, the overview status and
+        # the next start keep the same port instead of reverting to the old one.
+        web_port="$(sh /usr/share/AdGuardHome/web_port.sh "$web_config" 2>/dev/null)"
+        case "$web_port" in
+            ''|*[!0-9]*) ;;
+            *)
+                if [ "$web_port" != "$httpport" ]; then
+                    uci set AdGuardHome.AdGuardHome.httpport="$web_port"
+                    uci commit AdGuardHome
+                    httpport="$web_port"
+                fi
+                ;;
+        esac
+    fi
     if "$binpath" --help 2>&1 | grep -q -e '^[[:space:]]*--web-addr '; then
         web_host=0.0.0.0
-        case "$configpath" in
-            /*) web_config="$configpath" ;;
-            *) web_config="$workdir/$configpath" ;;
-        esac
         if [ -e "$web_config" ]; then
             web_host="$(sh /usr/share/AdGuardHome/web_host.sh "$binpath" "$web_config")" || {
                 logger -t AdGuardHome "Cannot read the web listener address from $web_config"

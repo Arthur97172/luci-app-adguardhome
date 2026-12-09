@@ -9,6 +9,52 @@ function shellQuote(value) {
 	return "'" + replace(value, /'/g, "'\\''") + "'";
 }
 
+function parseWebPort(value) {
+	value = replace(value || '', /[ \t]+#.*$/, '');
+	value = replace(value, /[ \t\r]+$/, '');
+	const quote = substr(value, 0, 1);
+	if (quote == '"' || quote == "'") {
+		if (substr(value, length(value) - 1, 1) != quote)
+			return null;
+		value = substr(value, 1, length(value) - 2);
+	}
+	const m = match(value, /:([0-9]+)$/);
+	if (!m)
+		return null;
+	const port = int(m[1], 10);
+	return port >= 1 && port <= 65535 ? '' + port : null;
+}
+
+// AdGuard Home stores its web listener in the YAML as http.address; the
+// setup wizard and web UI change it there. LuCI follows this value.
+function webPortFromConfig(path) {
+	const text = readfile(path);
+	if (text == null)
+		return null;
+	let inHttp = false, topIndent = -1;
+	for (let line in split(text, '\n')) {
+		line = replace(line, /\r$/, '');
+		if (!inHttp) {
+			if (match(line, /^http:[ \t]*$/))
+				inHttp = true;
+			continue;
+		}
+		if (match(line, /^[^ \t]/))
+			break;
+		if (match(line, /^[ \t]*(#.*)?$/))
+			continue;
+		const indent = length(match(line, /^[ \t]*/)[0]);
+		if (topIndent < 0)
+			topIndent = indent;
+		if (indent != topIndent)
+			continue;
+		const m = match(line, /^[ \t]+address:[ \t]*(.*)$/);
+		if (m)
+			return parseWebPort(m[1]);
+	}
+	return null;
+}
+
 function coreUpdateState() {
 	const path = '/var/run/AdGuardHome-update.state';
 	if (!stat(path))
@@ -253,13 +299,16 @@ return {
 					const value = conf.get('AdGuardHome', 'AdGuardHome', name);
 					return (type(value) == 'array' ? value[0] : value) || fallback;
 				}
+				let configpath = option('configpath', '/etc/AdGuardHome/AdGuardHome.yaml');
+				if (substr(configpath, 0, 1) != '/')
+					configpath = option('workdir', '/usr/bin/AdGuardHome') + '/' + configpath;
 				const result = {
 					mode: option('redirect', 'none'),
 					enabled: option('enabled', '0') == '1',
 					applied_mode: option('old_redirect', 'none'),
 					applied_enabled: option('old_enabled', '0') == '1',
 					binpath: option('binpath', '/opt/AdGuardHome/AdGuardHome'),
-					httpport: option('httpport', '3000'),
+					httpport: webPortFromConfig(configpath) || option('httpport', '3000'),
 					redirected: trim(readfile('/var/run/AdGredir') || '') == '1'
 				};
 				conf.unload('AdGuardHome');
@@ -491,6 +540,61 @@ return {
 					saved: true,
 					applied: system(['/etc/init.d/AdGuardHome', 'reload'], 30000) == 0
 				};
+			}
+		},
+		setWebPort: {
+			args: { port: '' },
+			call: function(request) {
+				if (!match(request.args.port || '', /^[0-9]{1,5}$/) ||
+				    int(request.args.port, 10) < 1 || int(request.args.port, 10) > 65535)
+					return { saved: false, reason: 'invalid_port' };
+				const port = '' + int(request.args.port, 10);
+
+				const conf = cursor();
+				let config = conf.get('AdGuardHome', 'AdGuardHome', 'configpath') ||
+					'/etc/AdGuardHome/AdGuardHome.yaml';
+				const workdir = conf.get('AdGuardHome', 'AdGuardHome', 'workdir') ||
+					'/usr/bin/AdGuardHome';
+				conf.unload('AdGuardHome');
+				if (substr(config, 0, 1) != '/')
+					config = workdir + '/' + config;
+				if (stat(config)?.type != 'file')
+					return { saved: false, reason: 'no_config' };
+
+				const text = readfile(config);
+				if (text == null)
+					return { saved: false, reason: 'read_failed' };
+				const lines = split(text, '\n');
+				let inHttp = false, topIndent = -1;
+				for (let i = 0; i < length(lines); i++) {
+					const line = replace(lines[i], /\r$/, '');
+					if (!inHttp) {
+						if (match(line, /^http:[ \t]*$/))
+							inHttp = true;
+						continue;
+					}
+					if (match(line, /^[^ \t]/))
+						break;
+					if (match(line, /^[ \t]*(#.*)?$/))
+						continue;
+					const indent = length(match(line, /^[ \t]*/)[0]);
+					if (topIndent < 0)
+						topIndent = indent;
+					if (indent != topIndent)
+						continue;
+					const m = match(line, /^([ \t]+address:[ \t]*)(['"]?)(.*):([0-9]+)(['"]?)(.*)$/);
+					if (!m)
+						continue;
+					if ((m[2] == '"' || m[2] == "'") && m[5] != m[2])
+						return { saved: false, reason: 'unexpected_address' };
+					if (m[2] == '' && m[5] != '')
+						return { saved: false, reason: 'unexpected_address' };
+					lines[i] = m[1] + m[2] + m[3] + ':' + port + m[5] + m[6];
+					if (writefile(config, join('\n', lines)) == null)
+						return { saved: false, reason: 'write_failed' };
+					return { saved: true, port: port };
+				}
+				return { saved: false, reason: 'no_address' };
 			}
 		},
 		getRuntimeLog: {
