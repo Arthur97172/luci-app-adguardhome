@@ -140,6 +140,15 @@ msgstr "确定从路由器永久删除所有备份? 此操作不可撤销."
 msgid "Permanently delete this backup from the router?"
 msgstr "确定从路由器永久删除这份备份?"
 
+msgid "Permanently delete this backup from the router? This cannot be undone."
+msgstr "确定从路由器永久删除这份备份? 此操作不可撤销."
+
+msgid "Choose a backup to restore."
+msgstr "请选择要恢复的备份."
+
+msgid "Choose a backup to delete."
+msgstr "请选择要删除的备份."
+
 msgid "Before core update"
 msgstr "更新前自动备份"
 

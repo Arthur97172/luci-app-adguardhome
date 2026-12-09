@@ -140,6 +140,15 @@ msgstr ""
 msgid "Permanently delete this backup from the router?"
 msgstr ""
 
+msgid "Permanently delete this backup from the router? This cannot be undone."
+msgstr ""
+
+msgid "Choose a backup to restore."
+msgstr ""
+
+msgid "Choose a backup to delete."
+msgstr ""
+
 msgid "Before core update"
 msgstr ""
 

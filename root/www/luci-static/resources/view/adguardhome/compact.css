@@ -459,6 +459,7 @@
 .agh-overview .agh-service-controls {
 	display: grid;
 	grid-template-columns: repeat(3, minmax(0, 1fr));
+	max-width: 36rem;
 }
 
 .agh-overview .agh-service-controls > .btn {
@@ -475,13 +476,6 @@
 	width: auto;
 	max-width: 100%;
 	padding: 0.35em 0.9em;
-}
-
-@media (min-width: 900px) {
-	.agh-overview-grid {
-		grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
-		gap: 1rem;
-	}
 }
 
 @media (max-width: 480px) {
@@ -779,8 +773,7 @@
 
 .agh-backup-timeline {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) max-content;
-	column-gap: 0.65rem;
+	grid-template-columns: minmax(0, 1fr);
 	list-style: none;
 	margin: 0.45rem 0 0;
 	padding: 0;
@@ -790,7 +783,7 @@
 	display: none;
 }
 
-/* The create/clear buttons sit at the bottom of the card, left aligned. */
+/* The backup actions sit below the history, in one fixed order. */
 .agh-backup-toolbar {
 	display: flex;
 	flex-wrap: wrap;
@@ -806,42 +799,53 @@
 	margin: 0;
 }
 
-/* A button that is not offered takes no room, so the following button moves
-   directly behind the previous visible one. */
-.agh-backup-toolbar > .agh-backup-unavailable {
-	display: none;
+/* One selectable backup in the restore/delete dialog. */
+.agh-backup-choices {
+	display: grid;
+	gap: 0.4rem;
+	max-height: min(50vh, 24rem);
+	margin: 0.85rem 0 1rem;
+	padding: 0.15rem;
+	overflow-y: auto;
 }
 
-/* Every row starts its actions at the same offset, which keeps the restore
-   buttons of core-only and config-only backups in one column. */
-.agh-backup-actions {
+.agh-backup-choice {
 	display: flex;
-	flex-wrap: nowrap;
-	align-items: center;
-	justify-content: flex-start;
-	gap: 0.5rem;
+	align-items: flex-start;
+	gap: 0.65rem;
+	padding: 0.6rem 0.75rem;
+	border: 1px solid var(--agh-border);
+	border-radius: 10px;
+	background: var(--agh-surface);
+	cursor: pointer;
+}
+
+.agh-backup-choice:hover,
+.agh-backup-choice:focus-within {
+	border-color: var(--agh-accent);
+}
+
+.agh-backup-choice input[type="radio"] {
+	flex: none;
+	margin: 0.2em 0 0;
+}
+
+.agh-backup-choice-text {
+	display: grid;
+	gap: 0.15rem;
 	min-width: 0;
 }
 
-.agh-backup-actions > .cbi-button {
-	width: auto;
-	flex: 0 0 auto;
-	margin: 0;
-	white-space: nowrap;
+.agh-backup-choice-time {
+	color: var(--agh-strong);
+	font-weight: 500;
+	overflow-wrap: anywhere;
 }
 
-.agh-backup-actions > .agh-backup-unavailable {
-	visibility: hidden;
-}
-
-/* Keep the destructive action at the right edge, aligned across rows. */
-.agh-backup-actions > [data-action="delete"] {
-	margin-left: auto;
-}
-
-.agh-backup-actions > .cbi-button:disabled {
-	filter: grayscale(1);
-	cursor: not-allowed;
+.agh-backup-choice-meta {
+	color: var(--agh-muted);
+	font-size: 0.85rem;
+	overflow-wrap: anywhere;
 }
 
 .agh-backup-entry {
@@ -1147,9 +1151,7 @@
 }
 
 /* Backup rows stack on narrow screens and on phones in landscape, where the
-   theme switches to its mobile layout because of the device width. The
-   actions then use their natural width and wrap instead of being squeezed
-   into the record columns. */
+   theme switches to its mobile layout because of the device width. */
 @media (max-width: 640px), screen and (max-device-width: 600px) {
 	.agh-backup-timeline {
 		display: block;
@@ -1164,11 +1166,6 @@
 
 	.agh-backup-info {
 		flex: 1 1 100%;
-	}
-
-	.agh-backup-actions {
-		flex: 1 1 100%;
-		flex-wrap: wrap;
 	}
 }
 

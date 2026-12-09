@@ -36,7 +36,6 @@ return view.extend({
 		var starting = false;
 		var actionError = '';
 		var busyMessage = _('Another core task is running. This operation did not start. Try again when it finishes.');
-		var entryButtons = [];
 		var formatter = new Intl.DateTimeFormat(document.documentElement.lang || undefined, {
 			year: 'numeric', month: '2-digit', day: '2-digit',
 			hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23'
@@ -67,10 +66,29 @@ return view.extend({
 				restore: _('Restore configuration backup'),
 				missing: _('The YAML configuration file is missing.'),
 				question: _('Restore the YAML configuration from this backup?')
+			}
+		};
+		var selectorSpecs = {
+			'restore-core': {
+				title: components.core.restore,
+				style: 'cbi-button-action',
+				instruction: _('Choose a backup to restore.') + ' ' + components.core.question + ' ' +
+					_('The service will restart if enabled.'),
+				available: function(entry) { return entry.has_core; }
 			},
-			both: {
-				restore: _('Restore both'),
-				question: _('Restore the core and YAML configuration together from this backup?')
+			'restore-config': {
+				title: components.config.restore,
+				style: 'cbi-button-action',
+				instruction: _('Choose a backup to restore.') + ' ' + components.config.question + ' ' +
+					_('The service will restart if enabled and the core is installed.'),
+				available: function(entry) { return entry.has_config; }
+			},
+			'delete': {
+				title: _('Delete backup'),
+				style: 'cbi-button-remove',
+				instruction: _('Choose a backup to delete.') + ' ' +
+					_('Permanently delete this backup from the router? This cannot be undone.'),
+				available: function() { return true; }
 			}
 		};
 		function entryTime(entry) {
@@ -101,8 +119,19 @@ return view.extend({
 			}, components[component].create);
 		}
 
+		function selectorButton(action) {
+			var spec = selectorSpecs[action];
+			return E('button', {
+				'class': 'btn cbi-button ' + spec.style, 'type': 'button', 'data-action': action,
+				'click': function() { openBackupSelector(action); }
+			}, spec.title);
+		}
+
 		var createCore = createButton('core');
 		var createConfig = createButton('config');
+		var restoreCoreButton = selectorButton('restore-core');
+		var restoreConfigButton = selectorButton('restore-config');
+		var deleteBackupButton = selectorButton('delete');
 		var message = E('span', { 'class': 'agh-backup-status', 'role': 'status' });
 		var list = E('ol', { 'class': 'agh-backup-timeline' });
 		var empty = E('p', { 'class': 'agh-backup-empty' }, _('No backups yet.'));
@@ -120,19 +149,18 @@ return view.extend({
 		function updateControls() {
 			var writable = !readonly && history != null;
 			var busy = starting || (history && history.state === 'running');
-			function setControl(button, available) {
-				button.disabled = !available || busy;
-				button.classList.toggle('agh-backup-unavailable', !available);
-			}
-			setControl(createCore, writable && history.core_exists);
-			setControl(createConfig, writable && history.config_exists);
 			var entries = history && history.entries || [];
-			setControl(clearBackupsButton, writable && entries.length > 0);
+			function setControl(button, available) {
+				button.disabled = !(writable && available) || busy;
+			}
+			setControl(createCore, history && history.core_exists);
+			setControl(createConfig, history && history.config_exists);
+			setControl(restoreCoreButton, entries.some(function(entry) { return entry.has_core; }));
+			setControl(restoreConfigButton, entries.some(function(entry) { return entry.has_config; }));
+			setControl(deleteBackupButton, entries.length > 0);
+			setControl(clearBackupsButton, entries.length > 0);
 			createCore.title = history && !history.core_exists ? components.core.missing : '';
 			createConfig.title = history && !history.config_exists ? components.config.missing : '';
-			entryButtons.forEach(function(button) {
-				setControl(button, writable);
-			});
 		}
 
 		function confirmAction(action, id, label, description, question) {
@@ -150,55 +178,68 @@ return view.extend({
 			]);
 		}
 
-		function restoreButton(entry, timeLabel, component) {
-			var labels = components[component];
-			var action = 'restore-' + component;
-			var button = E('button', {
-				'class': 'btn cbi-button cbi-button-action', 'type': 'button', 'data-action': action,
-				'click': function() {
-					var description = component !== 'config' && entry.version ? timeLabel + ' / ' + entry.version : timeLabel;
-					var restart = component === 'config' ? _('The service will restart if enabled and the core is installed.') :
-						_('The service will restart if enabled.');
-					confirmAction(action, entry.id, labels.restore, description, labels.question + ' ' + restart);
-				}
-			}, labels.restore);
-			entryButtons.push(button);
-			return button;
+		function openBackupSelector(action) {
+			if (!history || readonly)
+				return;
+			var spec = selectorSpecs[action];
+			var entries = (history.entries || []).filter(function(entry) {
+				return spec.available(entry);
+			});
+			if (!entries.length)
+				return;
+
+			var selectedId = entries[0].id;
+			var options = entries.map(function(entry) {
+				var time = entryTime(entry);
+				var meta = [sourceLabels[entry.source]].concat(entryContents(entry)).join(' · ');
+				var radio = E('input', {
+					'type': 'radio', 'name': 'agh-backup-choice', 'value': entry.id
+				});
+				radio.checked = entry.id === selectedId;
+				radio.addEventListener('change', function() {
+					if (radio.checked)
+						selectedId = entry.id;
+				});
+				return E('label', { 'class': 'agh-backup-choice' }, [
+					radio,
+					E('span', { 'class': 'agh-backup-choice-text' }, [
+						E('span', { 'class': 'agh-backup-choice-time' }, time.label),
+						E('span', { 'class': 'agh-backup-choice-meta' }, meta)
+					])
+				]);
+			});
+
+			ui.showModal(spec.title, [
+				E('p', {}, spec.instruction),
+				E('div', { 'class': 'agh-backup-choices' }, options),
+				E('div', { 'class': 'right' }, [
+					E('button', { 'class': 'btn', 'type': 'button', 'click': ui.hideModal }, _('Cancel')), ' ',
+					E('button', {
+						'class': 'btn cbi-button ' + spec.style, 'type': 'button',
+						'click': function() {
+							if (!selectedId)
+								return;
+							ui.hideModal();
+							run(action, selectedId);
+						}
+					}, spec.title)
+				])
+			]);
 		}
 
 		function renderEntry(entry) {
 			var time = entryTime(entry);
-			var date = time.date;
-			var hasDate = time.hasDate;
-			var timeLabel = time.label;
 			var contents = entryContents(entry);
-			var actions = [];
-			if (entry.has_core)
-				actions.push(restoreButton(entry, timeLabel, 'core'));
-			if (entry.has_config)
-				actions.push(restoreButton(entry, timeLabel, 'config'));
-			if (entry.has_core && entry.has_config)
-				actions.push(restoreButton(entry, timeLabel, 'both'));
-			var deleteButton = E('button', {
-				'class': 'btn cbi-button cbi-button-remove', 'type': 'button', 'data-action': 'delete',
-				'click': function() {
-					var description = [timeLabel, sourceLabels[entry.source]].concat(contents).join(' / ');
-					confirmAction('delete', entry.id, _('Delete backup'), description,
-						_('Permanently delete this backup from the router?'));
-				}
-			}, _('Delete backup'));
-			entryButtons.push(deleteButton);
 			return E('li', { 'class': 'agh-backup-entry' }, [
 				E('div', { 'class': 'agh-backup-info' }, [
 					E('div', { 'class': 'agh-backup-entry-header' }, [
-						E('time', hasDate ? { 'datetime': date.toISOString() } : {}, [timeLabel]),
+						E('time', time.hasDate ? { 'datetime': time.date.toISOString() } : {}, [time.label]),
 						E('span', { 'class': 'agh-backup-source' }, [sourceLabels[entry.source]])
 					]),
 					E('div', { 'class': 'agh-backup-files' }, contents.map(function(file) {
 						return E('span', { 'class': 'agh-backup-file' }, [file]);
 					}))
-				]),
-				E('div', { 'class': 'agh-backup-actions' }, [...actions, deleteButton])
+				])
 			]);
 		}
 
@@ -210,7 +251,6 @@ return view.extend({
 				// 保留轮询间隔内的键盘焦点, 仅在记录改变时重建时间线.
 				if (previousRows !== key) {
 					previousRows = key;
-					entryButtons = [];
 					list.replaceChildren(...entries.map(renderEntry));
 				}
 				empty.hidden = entries.length > 0;
@@ -290,7 +330,10 @@ return view.extend({
 					]),
 					E('div', { 'class': 'agh-backup-layout' }, [list]),
 					empty,
-					E('div', { 'class': 'agh-backup-toolbar' }, [createCore, createConfig, clearBackupsButton])
+					E('div', { 'class': 'agh-backup-toolbar' }, [
+						createConfig, createCore, restoreCoreButton, restoreConfigButton,
+						deleteBackupButton, clearBackupsButton
+					])
 				])
 			])
 		]);
