@@ -529,7 +529,7 @@
 	box-sizing: border-box;
 }
 
-.agh-log-view > h3 {
+.agh-page .agh-log-view > h3 {
 	padding-bottom: 0.8rem;
 }
 
@@ -659,7 +659,7 @@
 	box-sizing: border-box;
 }
 
-.agh-manual-card > h3 {
+.agh-page .agh-manual-card > h3 {
 	padding-bottom: 0.75rem;
 }
 
