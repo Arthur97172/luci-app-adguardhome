@@ -345,6 +345,12 @@ return view.extend({
 
 		return E('div', { 'class': 'agh-page agh-overview' }, [
 			E('link', { 'rel': 'stylesheet', 'href': L.resource('view/adguardhome/compact.css') }),
+			E('div', { 'class': 'agh-page-header' }, [
+				E('button', {
+					'class': 'btn cbi-button', 'type': 'button',
+					'click': function() { window.location.reload(); }
+				}, _('Refresh'))
+			]),
 			statusView.node,
 			E('div', { 'class': 'agh-overview-grid' }, [
 				E('section', { 'class': 'cbi-section agh-compact-card agh-service-card' }, [

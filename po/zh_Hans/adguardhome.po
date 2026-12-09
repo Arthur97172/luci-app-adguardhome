@@ -688,6 +688,9 @@ msgstr "核心版本"
 msgid "Overview"
 msgstr "概览"
 
+msgid "Refresh"
+msgstr "刷新"
+
 msgid "Service Control"
 msgstr "服务控制"
 

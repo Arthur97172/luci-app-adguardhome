@@ -688,6 +688,9 @@ msgstr ""
 msgid "Overview"
 msgstr ""
 
+msgid "Refresh"
+msgstr ""
+
 msgid "Service Control"
 msgstr ""
 

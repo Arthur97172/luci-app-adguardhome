@@ -63,6 +63,30 @@
 	padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
+/* Page-level toolbar, aligned to the top right of the tab content. */
+.agh-page-header {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 0.65rem;
+	margin: 0 0 0.65rem;
+}
+
+.agh-page-header > .btn {
+	width: auto;
+	flex: 0 0 auto;
+	margin: 0;
+	border: 1px solid var(--agh-border-strong);
+	background: var(--agh-bg);
+	color: var(--agh-text);
+}
+
+.agh-page-header > .btn:hover,
+.agh-page-header > .btn:focus-visible {
+	border-color: var(--agh-accent);
+	color: var(--agh-accent);
+}
+
 /* ------------------------------------------------------------------ */
 /* status header                                                       */
 /* ------------------------------------------------------------------ */
