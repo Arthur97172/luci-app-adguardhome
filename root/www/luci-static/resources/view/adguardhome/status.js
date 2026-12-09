@@ -179,7 +179,7 @@ return baseclass.extend({
 	render: function(options) {
 		theme.start();
 		var onState = options && options.onState;
-		var coreLabel = _('Core', 'AdGuard Home status');
+		var coreLabel = _('Core version');
 		var coreBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
 		var pluginBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, pluginVersion);
 		var serviceBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
@@ -198,7 +198,7 @@ return baseclass.extend({
 		}
 		var rows = E('div', { 'class': 'agh-status-rows' }, [
 			statusRow(coreLabel, coreBadge),
-			statusRow(_('LuCI plugin version'), pluginBadge),
+			statusRow(_('Plugin version'), pluginBadge),
 			statusRow(_('Service status'), serviceBadge),
 			statusRow(_('DNS handling mode'), redirectBadge),
 			statusRow(_('Control Panel port'), portBadge),
@@ -259,15 +259,15 @@ return baseclass.extend({
 		function refreshCore() {
 			return callCoreInfo().then(function(info) {
 				if (!info.core_exists)
-					setBadge(coreBadge, coreLabel + ': ' + _('no core'), false);
+					setBadge(coreBadge, _('no core'), false);
 				else if (!info.version)
-					setBadge(coreBadge, coreLabel + ': ' + _('core error'), false);
+					setBadge(coreBadge, _('core error'), false);
 				else if (!info.config_exists)
-					setBadge(coreBadge, coreLabel + ': ' + info.version + ' (' + _('no config') + ')', false);
+					setBadge(coreBadge, info.version + ' (' + _('no config') + ')', false);
 				else
-					setBadge(coreBadge, coreLabel + ': ' + info.version, true);
+					setBadge(coreBadge, info.version, true);
 			}).catch(function() {
-				setBadge(coreBadge, coreLabel + ': ' + _('Status unavailable'), null);
+				setBadge(coreBadge, _('Status unavailable'), null);
 			});
 		}
 

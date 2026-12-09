@@ -679,7 +679,10 @@ msgstr ""
 msgid "LuCI plugin update available"
 msgstr ""
 
-msgid "LuCI plugin version"
+msgid "Plugin version"
+msgstr ""
+
+msgid "Core version"
 msgstr ""
 
 msgid "Overview"
