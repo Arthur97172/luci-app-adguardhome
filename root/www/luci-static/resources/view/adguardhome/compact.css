@@ -797,8 +797,9 @@
 }
 
 /* Where the backup files are stored; hidden until a backup exists. */
-.agh-backup-path {
+.agh-backup-content > .agh-backup-path {
 	margin: 0.9rem 0 0;
+	padding: 0;
 	color: var(--agh-muted);
 	font-size: 0.78rem;
 	line-height: 1.5;
