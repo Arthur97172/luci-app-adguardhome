@@ -8,6 +8,8 @@ The page lives under **Services → AdGuard Home** (`admin/services/AdGuardHome`
 
 > The plugin does not bundle the AdGuard Home core binary. Download the official core from **Overview → Core Operations**, or place / upload a core file manually. Official core project: <https://github.com/AdguardTeam/AdGuardHome>.
 
+![Overview page](screenshot.png)
+
 ## Installation
 
 ### From Releases
