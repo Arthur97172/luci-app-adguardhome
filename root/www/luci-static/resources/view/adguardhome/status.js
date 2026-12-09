@@ -181,6 +181,7 @@ return baseclass.extend({
 		var onState = options && options.onState;
 		var coreLabel = _('Core', 'AdGuard Home status');
 		var coreBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
+		var pluginBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, pluginVersion);
 		var serviceBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
 		var redirectBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
 		var webButton = E('button', {
@@ -196,6 +197,7 @@ return baseclass.extend({
 		}
 		var rows = E('div', { 'class': 'agh-status-rows' }, [
 			statusRow(coreLabel, coreBadge),
+			statusRow(_('LuCI plugin version'), pluginBadge),
 			statusRow(_('Service status'), serviceBadge),
 			statusRow(_('DNS handling mode'), redirectBadge),
 			statusRow(_('Control Panel'), webButton)

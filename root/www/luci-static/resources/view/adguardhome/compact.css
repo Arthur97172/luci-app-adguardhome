@@ -456,21 +456,7 @@
 	font-size: 0.82rem;
 }
 
-.agh-overview .agh-service-controls {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	max-width: 36rem;
-}
-
-.agh-overview .agh-service-controls > .btn {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	width: 100%;
-	min-height: 2.4em;
-	padding: 0.55em 0.75em;
-	font-weight: 600;
-}
+/* The service buttons keep their natural width, like the core action buttons. */
 
 .agh-overview .agh-weblink {
 	width: auto;
@@ -479,10 +465,6 @@
 }
 
 @media (max-width: 480px) {
-	.agh-overview .agh-service-controls {
-		grid-template-columns: minmax(0, 1fr);
-	}
-
 	.agh-overview .agh-status-row {
 		grid-template-columns: minmax(0, 1fr);
 		gap: 0.2em;

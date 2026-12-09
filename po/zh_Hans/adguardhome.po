@@ -676,6 +676,9 @@ msgstr "查看发布说明"
 msgid "LuCI plugin update available"
 msgstr "LuCI 插件有新版本"
 
+msgid "LuCI plugin version"
+msgstr "LuCI 插件版本"
+
 msgid "Overview"
 msgstr "概览"
 
