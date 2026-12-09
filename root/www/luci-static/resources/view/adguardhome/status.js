@@ -187,6 +187,7 @@ return baseclass.extend({
 		var webButton = E('button', {
 			'class': 'btn cbi-button agh-weblink', 'type': 'button', 'disabled': 'disabled'
 		}, _('AdGuardHome Web'));
+		var portBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, '3000');
 
 		// Every item gets its own titled line so the overview reads top to bottom.
 		function statusRow(label, value) {
@@ -200,6 +201,7 @@ return baseclass.extend({
 			statusRow(_('LuCI plugin version'), pluginBadge),
 			statusRow(_('Service status'), serviceBadge),
 			statusRow(_('DNS handling mode'), redirectBadge),
+			statusRow(_('Control Panel port'), portBadge),
 			statusRow(_('Control Panel'), webButton)
 		]);
 
@@ -213,7 +215,7 @@ return baseclass.extend({
 
 		function setWebPort(port) {
 			var valid = /^[0-9]+$/.test(port) && +port >= 1 && +port <= 65535;
-			webButton.textContent = _('AdGuardHome Web') + ': ' + port;
+			portBadge.textContent = valid ? String(+port) : _('Status unavailable');
 			webButton.disabled = !valid;
 			webButton.onclick = valid ? function() {
 				var host = window.location.hostname;

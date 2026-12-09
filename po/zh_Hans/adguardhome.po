@@ -35,6 +35,9 @@ msgstr "网页管理端口"
 msgid "Control Panel"
 msgstr "控制面板"
 
+msgid "Control Panel port"
+msgstr "控制面板端口"
+
 msgid "DNS handling mode"
 msgstr "DNS 接管方式"
 

@@ -35,6 +35,9 @@ msgstr ""
 msgid "Control Panel"
 msgstr ""
 
+msgid "Control Panel port"
+msgstr ""
+
 msgid "DNS handling mode"
 msgstr ""
 
