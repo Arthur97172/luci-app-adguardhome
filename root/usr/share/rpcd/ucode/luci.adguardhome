@@ -259,6 +259,7 @@ return {
 					applied_mode: option('old_redirect', 'none'),
 					applied_enabled: option('old_enabled', '0') == '1',
 					binpath: option('binpath', '/opt/AdGuardHome/AdGuardHome'),
+					httpport: option('httpport', '3000'),
 					redirected: trim(readfile('/var/run/AdGredir') || '') == '1'
 				};
 				conf.unload('AdGuardHome');
@@ -268,6 +269,33 @@ return {
 					die('Unable to check redirect status');
 				result.busy = lock == 2;
 				return result;
+			}
+		},
+		serviceAction: {
+			args: { action: '' },
+			call: function(request) {
+				const action = request.args.action;
+				if (action != 'start' && action != 'stop' && action != 'restart')
+					return { ok: false, reason: 'invalid_action' };
+
+				// 核心更新和备份恢复会自行重启服务, 同时操作会互相打断.
+				if (coreUpdateState() == 'running')
+					return { ok: false, reason: 'busy' };
+
+				const conf = cursor();
+				if (action != 'restart') {
+					const value = action == 'start' ? '1' : '0';
+					if ((conf.get('AdGuardHome', 'AdGuardHome', 'enabled') || '0') != value &&
+					    (!conf.set('AdGuardHome', 'AdGuardHome', 'enabled', value) ||
+					     !conf.commit('AdGuardHome'))) {
+						conf.unload('AdGuardHome');
+						return { ok: false, reason: 'save_failed' };
+					}
+				}
+				conf.unload('AdGuardHome');
+
+				const rc = system(['/etc/init.d/AdGuardHome', action], 60000);
+				return { ok: rc == 0, reason: rc ? 'failed' : '' };
 			}
 		},
 		getManualConfig: {

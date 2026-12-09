@@ -4,9 +4,9 @@
 
 一个面向 OpenWrt / LuCI 的 AdGuard Home 管理插件：在 LuCI 中完成基础设置、核心更新、YAML 配置编辑、日志查看以及核心 / 配置的备份与恢复。前端使用 LuCI JavaScript 编写，后端是运行在 LuCI ucode 运行时上的 rpcd 模块，配合 BusyBox 工具完成下载、校验和回滚，不依赖 Python，也不依赖外部服务。
 
-插件入口位于 **服务 → AdGuard Home**（`admin/services/AdGuardHome`），包含「基础设置」「手动设置」「备份管理」「运行日志」四个页面。
+插件入口位于 **服务 → AdGuard Home**（`admin/services/AdGuardHome`），包含「概览」「基本设置」「手动设置」「备份管理」「运行日志」五个页面。
 
-> 本插件不包含 AdGuard Home 核心二进制文件。可以首次在「基础设置 → 更新核心」中下载官方核心，也可以手动放置或上传核心文件。官方核心项目地址：<https://github.com/AdguardTeam/AdGuardHome>。
+> 本插件不包含 AdGuard Home 核心二进制文件。可以首次在「概览 → 内核操作」中下载官方核心，也可以手动放置或上传核心文件。官方核心项目地址：<https://github.com/AdguardTeam/AdGuardHome>。
 
 ## 安装
 
@@ -61,14 +61,18 @@ apk del luci-app-adguardhome        # OpenWrt 25.12+
 
 ## 功能
 
-### 基础设置
+### 概览
 
-- 启用或停用服务，并设置 AdGuard Home 网页管理端口。
+- 运行状态：核心版本、服务运行状态、DNS 接管状态和控制面板入口分标题逐行显示，实时刷新。
+- 服务控制：使用「启动服务」「停止服务」「重启服务」按钮直接控制服务，按钮状态随服务运行状态变化。
+- 内核操作：更新核心、强制更新、手动上传及更新日志集中在此页面。
+
+### 基本设置
+
+- 设置 AdGuard Home 网页管理端口。
 - 四种 DNS 接管方式：不接管、通过防火墙转发 53 端口（推荐）、作为 dnsmasq 上游、直接占用 53 端口替代 dnsmasq。
 - 可指定不参与转发的网络设备。
 - 可自定义核心路径、YAML 配置路径和工作目录。
-- 顶部状态条实时显示核心版本、服务运行状态和 DNS 接管状态；切换设置后会自动确认最终状态。
-- 网页管理端口旁提供直达 AdGuard Home 仪表盘的按钮。
 
 ### 核心更新
 
@@ -116,12 +120,13 @@ apk del luci-app-adguardhome        # OpenWrt 25.12+
 
 ## 使用方法
 
-### 基础设置 / 更新核心
+### 概览 / 内核操作
 
-1. 首次使用先在「基础设置」中设置端口和 DNS 接管方式，保存并应用。
-2. 如果尚未安装核心，点击「更新核心」自动下载官方核心；也可以点击「手动上传」选择本地核心文件。
-3. 更新过程中日志会显示在按钮下方，完成后状态条会自动刷新。
-4. 点击「AdGuardHome Web」可直接打开 AdGuard Home 自己的管理页面。
+1. 首次使用先在「基本设置」中设置端口和 DNS 接管方式，保存并应用。
+2. 如果尚未安装核心，在「概览 → 内核操作」中点击「更新核心」自动下载官方核心；也可以点击「手动上传」选择本地核心文件。
+3. 更新过程中日志会显示在按钮下方，完成后运行状态会自动刷新。
+4. 在「概览 → 运行状态」中点击「AdGuardHome Web」可直接打开 AdGuard Home 自己的管理页面。
+5. 「服务控制」中的按钮可随时启动、停止或重启服务，无需再保存设置。
 
 ### 手动设置
 
@@ -171,7 +176,8 @@ luci-app-adguardhome/
 ├── Makefile
 ├── root/
 │   ├── www/luci-static/resources/view/adguardhome/
-│   │   ├── base.js               # 基础设置
+│   │   ├── overview.js           # 概览：运行状态、服务控制、内核操作
+│   │   ├── base.js               # 基本设置
 │   │   ├── manual.js             # YAML 编辑
 │   │   ├── backup.js             # 备份管理
 │   │   ├── log.js                # 运行日志

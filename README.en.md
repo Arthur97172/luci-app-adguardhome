@@ -4,9 +4,9 @@
 
 A LuCI plugin for OpenWrt that manages AdGuard Home: basic settings, core updates, YAML configuration editing, runtime logs, and backup / restore of the core and configuration. The frontend is written in LuCI JavaScript; the backend is an rpcd module running on LuCI's ucode runtime, with BusyBox tools for downloads, verification and rollback. No Python and no external services are required.
 
-The page lives under **Services → AdGuard Home** (`admin/services/AdGuardHome`) and has four pages: **Basic Settings**, **Manual Config**, **Backup Management** and **Runtime Log**.
+The page lives under **Services → AdGuard Home** (`admin/services/AdGuardHome`) and has five pages: **Overview**, **Basic Settings**, **Manual Config**, **Backup Management** and **Runtime Log**.
 
-> The plugin does not bundle the AdGuard Home core binary. Download the official core from **Basic Settings → Update core**, or place / upload a core file manually. Official core project: <https://github.com/AdguardTeam/AdGuardHome>.
+> The plugin does not bundle the AdGuard Home core binary. Download the official core from **Overview → Core Operations**, or place / upload a core file manually. Official core project: <https://github.com/AdguardTeam/AdGuardHome>.
 
 ## Installation
 
@@ -61,14 +61,18 @@ Uninstalling stops the service and deletes `/etc/config/AdGuardHome`, then signs
 
 ## Features
 
+### Overview
+
+- Runtime status: core version, service state, DNS handling state and the control-panel button, each on its own titled line and refreshed live.
+- Service control: **Start service**, **Stop service** and **Restart service** buttons control the service directly and follow its running state.
+- Core operations: update, force update, upload and the update log all live here.
+
 ### Basic settings
 
-- Enable or disable the service and set the AdGuard Home web management port.
+- Set the AdGuard Home web management port.
 - Four DNS handling modes: do not handle DNS, forward port 53 through the firewall (recommended), run as a dnsmasq upstream server, or use port 53 instead of dnsmasq.
 - Choose network devices that are excluded from forwarding.
 - Customise the core path, YAML configuration path and working directory.
-- The status bar shows the core version, service state and DNS redirect state, and confirms the final state after a settings switch.
-- A button next to the management port opens the AdGuard Home dashboard directly.
 
 ### Core updates
 
@@ -116,12 +120,13 @@ Uninstalling stops the service and deletes `/etc/config/AdGuardHome`, then signs
 
 ## Usage
 
-### Basic settings / update core
+### Overview / core operations
 
-1. On first use, set the port and DNS handling mode, then save and apply.
-2. If no core is installed, press **Update core** to download the official core, or **Upload core** to select a local file.
-3. The update log appears below the buttons and the status bar refreshes when the task finishes.
-4. **AdGuardHome Web** opens AdGuard Home's own management page.
+1. On first use, set the port and DNS handling mode under **Basic settings**, then save and apply.
+2. If no core is installed, press **Update core** under **Overview → Core Operations** to download the official core, or **Upload core** to select a local file.
+3. The update log appears below the buttons and the runtime status refreshes when the task finishes.
+4. **AdGuardHome Web** under **Overview → Runtime status** opens AdGuard Home's own management page.
+5. The **Service Control** buttons start, stop or restart the service at any time without saving settings.
 
 ### Manual configuration
 
@@ -170,6 +175,7 @@ luci-app-adguardhome/
 ├── Makefile
 ├── root/
 │   ├── www/luci-static/resources/view/adguardhome/
+│   │   ├── overview.js           # overview: runtime status, service control, core operations
 │   │   ├── base.js               # basic settings
 │   │   ├── manual.js             # YAML editor
 │   │   ├── backup.js             # backup management

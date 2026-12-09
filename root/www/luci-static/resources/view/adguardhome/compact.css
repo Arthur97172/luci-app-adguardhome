@@ -72,12 +72,33 @@
 	overflow: hidden;
 }
 
-.agh-badge-row {
+/* Each status item keeps its title on the left and its value on the same
+   line, with one item per row. */
+.agh-status-rows {
+	display: flex;
+	flex-direction: column;
+	gap: 0.35em;
+	padding: 0.4em 0.8em 0.75em;
+}
+
+.agh-status-row {
 	display: flex;
 	align-items: center;
 	flex-wrap: wrap;
-	gap: 0.6em;
-	padding: 0.55em 0.8em 0.75em;
+	gap: 0.35em 0.75em;
+}
+
+.agh-status-label {
+	font-weight: 600;
+	color: var(--agh-strong);
+}
+
+.agh-status-value {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.5em;
+	min-width: 0;
 }
 
 .agh-badge {
@@ -279,12 +300,31 @@
 	margin: 0.35rem 0 0;
 }
 
-.agh-weblink-wrap {
+/* Card body of the overview cards. */
+.agh-card-content {
+	padding: 0.75rem 1.25rem 1.2rem;
+	box-sizing: border-box;
+}
+
+.agh-service-controls {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.agh-service-controls > .btn {
+	width: auto;
+	flex: 0 0 auto;
 	margin: 0;
 }
 
-/* The dashboard button gets its own row between the management port and the
-   DNS mode, labelled like the settings around it. */
+.agh-service-status:not(:empty) {
+	display: block;
+	margin: 0.6rem 0 0;
+}
+
+/* The dashboard button sits in the control panel row of the status card. */
 .agh-weblink {
 	width: 210px;
 	max-width: 100%;
@@ -676,7 +716,8 @@
 }
 
 @media (max-width: 760px) {
-	.agh-backup-content {
+	.agh-backup-content,
+	.agh-card-content {
 		padding: 0.75rem;
 	}
 }
@@ -765,20 +806,12 @@
 		font-size: 0.95em;
 	}
 
-	.agh-status-details:not([open]) > .agh-badge-row {
+	.agh-status-details:not([open]) > .agh-status-rows {
 		display: none;
 	}
 
-	.agh-badge-row {
-		flex-wrap: nowrap;
-		overflow-x: auto;
-		padding: 0.5em 0.65em 0.6em;
-		scrollbar-width: none;
-		-webkit-overflow-scrolling: touch;
-	}
-
-	.agh-badge-row::-webkit-scrollbar {
-		display: none;
+	.agh-status-rows {
+		padding: 0.35em 0.65em 0.6em;
 	}
 
 	.agh-badge {
@@ -804,7 +837,7 @@
 	/* A details element left collapsed by a phone rotation must not hide
 	   the status row on wider screens. The caption then works as a plain
 	   title: always expanded, no collapse affordance. */
-	.agh-status-details > .agh-badge-row {
+	.agh-status-details > .agh-status-rows {
 		display: flex;
 	}
 

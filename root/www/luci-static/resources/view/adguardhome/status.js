@@ -176,22 +176,51 @@ function coreIsRunning(services, binpath) {
 return baseclass.extend({
 	pluginVersion: pluginVersion,
 	repositoryURL: repositoryURL,
-	render: function() {
+	render: function(options) {
 		theme.start();
+		var onState = options && options.onState;
 		var coreLabel = _('Core', 'AdGuard Home status');
 		var coreBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
 		var serviceBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
 		var redirectBadge = E('span', { 'class': 'agh-badge agh-badge--neutral' }, _('Collecting data...'));
-		var badges = E('div', { 'class': 'agh-badge-row' }, [coreBadge, serviceBadge, redirectBadge]);
-		if (versionParts(pluginVersion))
-			badges.appendChild(getReleaseBadge());
+		var webButton = E('button', {
+			'class': 'btn cbi-button agh-weblink', 'type': 'button', 'disabled': 'disabled'
+		}, _('AdGuardHome Web'));
+
+		// Every item gets its own titled line so the overview reads top to bottom.
+		function statusRow(label, value) {
+			return E('div', { 'class': 'agh-status-row' }, [
+				E('span', { 'class': 'agh-status-label' }, label),
+				E('div', { 'class': 'agh-status-value' }, [value])
+			]);
+		}
+		var rows = E('div', { 'class': 'agh-status-rows' }, [
+			statusRow(coreLabel, coreBadge),
+			statusRow(_('Service status'), serviceBadge),
+			statusRow(_('DNS handling mode'), redirectBadge),
+			statusRow(_('Control Panel'), webButton)
+		]);
 
 		var summary = E('summary', { 'class': 'agh-status-summary' }, [
 			E('span', { 'class': 'agh-status-caption' }, _('Status', 'AdGuard Home status')),
+			versionParts(pluginVersion) ? getReleaseBadge() : '',
 			E('span', { 'class': 'agh-status-chevron', 'aria-hidden': 'true' }, '')
 		]);
-		var details = E('details', { 'class': 'agh-status-details', 'open': 'open' }, [summary, badges]);
+		var details = E('details', { 'class': 'agh-status-details', 'open': 'open' }, [summary, rows]);
 		var node = E('div', { 'class': 'cbi-section agh-status-card' }, [details]);
+
+		function setWebPort(port) {
+			var valid = /^[0-9]+$/.test(port) && +port >= 1 && +port <= 65535;
+			webButton.textContent = _('AdGuardHome Web') + ': ' + port;
+			webButton.disabled = !valid;
+			webButton.onclick = valid ? function() {
+				var host = window.location.hostname;
+				if (host.indexOf(':') >= 0 && host.charAt(0) !== '[')
+					host = '[' + host + ']';
+				window.open('http://' + host + ':' + port + '/');
+			} : null;
+		}
+		setWebPort('3000');
 
 		// On phones the status header folds into one line; it stays expanded
 		// on wider screens.
@@ -305,6 +334,8 @@ return baseclass.extend({
 					return;
 				var info = results[0];
 				var running = coreIsRunning(results[1], info.binpath);
+				if (onState)
+					onState(info, running);
 				// Recover switching feedback after navigation or an apply from another page.
 				if (!pending && (info.busy || info.mode !== info.applied_mode || info.enabled !== info.applied_enabled))
 					beginSwitch(info);
@@ -319,6 +350,7 @@ return baseclass.extend({
 					remember();
 				}
 				setBadge(serviceBadge, running ? _('RUNNING') : _('NOT RUNNING'), running);
+				setWebPort(info.httpport || '3000');
 				var active = info.redirected && running && info.mode === info.applied_mode;
 				var label = modeLabel(info.mode);
 				if (!info.enabled)
@@ -331,6 +363,8 @@ return baseclass.extend({
 				if (currentGeneration !== generation)
 					return;
 				stable = 0;
+				if (onState)
+					onState(null);
 				if (pending) {
 					showPending();
 					setBadge(serviceBadge, _('Status unavailable'), null);

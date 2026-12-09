@@ -29,9 +29,6 @@ msgstr ""
 msgid "Manual Config"
 msgstr ""
 
-msgid "Enable"
-msgstr ""
-
 msgid "Browser management port"
 msgstr ""
 
@@ -75,9 +72,6 @@ msgid "If set to \"syslog\", write to system log; if empty, disable file logging
 msgstr ""
 
 msgid "Verbose log"
-msgstr ""
-
-msgid "Upgrade Core"
 msgstr ""
 
 msgid "Update core"
@@ -671,4 +665,37 @@ msgid "View release notes"
 msgstr ""
 
 msgid "LuCI plugin update available"
+msgstr ""
+
+msgid "Overview"
+msgstr ""
+
+msgid "Service Control"
+msgstr ""
+
+msgid "Core Operations"
+msgstr ""
+
+msgid "Start service"
+msgstr ""
+
+msgid "Stop service"
+msgstr ""
+
+msgid "Restart service"
+msgstr ""
+
+msgid "Starting service…"
+msgstr ""
+
+msgid "Stopping service…"
+msgstr ""
+
+msgid "Restarting service…"
+msgstr ""
+
+msgid "Service action failed"
+msgstr ""
+
+msgid "Service status"
 msgstr ""

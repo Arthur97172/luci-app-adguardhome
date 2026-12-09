@@ -9,6 +9,17 @@
                         "acl": [ "luci-app-adguardhome" ]
                 }
         },
+        "admin/services/AdGuardHome/overview": {
+                "title": "Overview",
+                "order": 0,
+                "action": {
+                        "type": "view",
+                        "path": "adguardhome/overview"
+                },
+                "depends": {
+                        "acl": [ "luci-app-adguardhome" ]
+                }
+        },
         "admin/services/AdGuardHome/base": {
                 "title": "Base Setting",
                 "order": 1,
