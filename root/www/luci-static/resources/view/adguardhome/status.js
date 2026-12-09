@@ -202,10 +202,10 @@ return baseclass.extend({
 			statusRow(coreLabel, coreBadge),
 			statusRow(_('Plugin version'), pluginBadge),
 			statusRow(_('Service status'), serviceBadge),
+			statusRow(_('Config File'), configBadge),
 			statusRow(_('DNS handling mode'), redirectBadge),
 			statusRow(_('Control Panel port'), portBadge),
-			statusRow(_('Control Panel'), webButton),
-			statusRow(_('Config File'), configBadge)
+			statusRow(_('Control Panel'), webButton)
 		]);
 
 		var summary = E('summary', { 'class': 'agh-status-summary' }, [
