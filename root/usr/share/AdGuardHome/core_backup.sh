@@ -285,7 +285,7 @@ save_snapshot() {
 	else
 		case "$part" in core) groups=core ;; config) groups=config.yaml ;; both) groups='core config.yaml' ;; esac
 		for file in $groups; do
-			prune_snapshots manual 5 "$file" || printf '%s\n' 'Could not prune the oldest manual backup.'
+			prune_snapshots manual 3 "$file" || printf '%s\n' 'Could not prune the oldest manual backup.'
 		done
 	fi
 	return 0

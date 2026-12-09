@@ -122,7 +122,10 @@ msgstr ""
 msgid "Backup history"
 msgstr ""
 
-msgid "Before a core update, the core and YAML configuration are backed up together. The latest 3 automatic backups, 5 manual core backups, and 5 manual YAML backups are kept."
+msgid "Backup location"
+msgstr ""
+
+msgid "Before a core update, the core and YAML configuration are backed up together. The latest 3 automatic backups, 3 manual core backups, and 3 manual YAML backups are kept."
 msgstr ""
 
 msgid "Create core backup"
@@ -132,15 +135,6 @@ msgid "Create configuration backup"
 msgstr ""
 
 msgid "Delete backup"
-msgstr ""
-
-msgid "Clear backups"
-msgstr ""
-
-msgid "This deletes every backup in the history above, including automatic and legacy backups."
-msgstr ""
-
-msgid "Permanently delete all backups from the router? This cannot be undone."
 msgstr ""
 
 msgid "Permanently delete this backup from the router?"

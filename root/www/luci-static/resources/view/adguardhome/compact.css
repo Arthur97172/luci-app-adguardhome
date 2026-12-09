@@ -796,6 +796,20 @@
 	display: none;
 }
 
+/* Where the backup files are stored; hidden until a backup exists. */
+.agh-backup-path {
+	margin: 0.9rem 0 0;
+	color: var(--agh-muted);
+	font-size: 0.78rem;
+	line-height: 1.5;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	word-break: break-all;
+}
+
+.agh-backup-path[hidden] {
+	display: none;
+}
+
 /* The backup actions sit below the history, in one fixed order. */
 .agh-backup-toolbar {
 	display: flex;

@@ -95,12 +95,12 @@ function getBackupHistory() {
 		path = substr(target, 0, 1) == '/' ? target : dirname(path) + '/' + target;
 	}
 
+	const dir = path + '.backups';
 	const result = {
 		state: coreUpdateState(), core_exists: stat(path)?.type == 'file',
-		config_exists: stat(config)?.type == 'file', entries: []
+		config_exists: stat(config)?.type == 'file', backup_dir: dir, entries: []
 	};
 	let automatic = 0, manualCores = 0, manualConfigs = 0;
-	const dir = path + '.backups';
 	if (lstat(dir)?.type == 'directory') {
 		for (let id in (lsdir(dir) || [])) {
 			if (!match(id, /^[0-9]{10}-[0-9]{4}$/))
@@ -148,7 +148,7 @@ function getBackupHistory() {
 		result.state == 'clear_failed';
 	const pruneAuto = 'Could not prune the oldest automatic backup.';
 	const pruneManual = 'Could not prune the oldest manual backup.';
-	let warnAuto = automatic > 3, warnManual = manualCores > 5 || manualConfigs > 5;
+	let warnAuto = automatic > 3, warnManual = manualCores > 3 || manualConfigs > 3;
 	if (failed || result.state == 'rollback_failed' || result.state == 'backed_up' || result.state == 'restored' ||
 	    result.state == 'finished' || result.state == 'start_failed' || result.state == 'failure') {
 		const lines = split(trim(readfile('/tmp/AdGuardHome_update.log', 131072) || ''), '\n');

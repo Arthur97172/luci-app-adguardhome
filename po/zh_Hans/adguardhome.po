@@ -122,8 +122,11 @@ msgstr "备份管理"
 msgid "Backup history"
 msgstr "备份记录"
 
-msgid "Before a core update, the core and YAML configuration are backed up together. The latest 3 automatic backups, 5 manual core backups, and 5 manual YAML backups are kept."
-msgstr "更新核心前会将核心和 YAML 配置一起备份, 保留最近 3 份自动备份. 手动核心备份和手动 YAML 备份各保留最近 5 份."
+msgid "Backup location"
+msgstr "备份位置"
+
+msgid "Before a core update, the core and YAML configuration are backed up together. The latest 3 automatic backups, 3 manual core backups, and 3 manual YAML backups are kept."
+msgstr "更新核心前会将核心和 YAML 配置一起备份, 保留最近 3 份自动备份. 手动核心备份和手动 YAML 备份各保留最近 3 份."
 
 msgid "Create core backup"
 msgstr "创建核心备份"
@@ -133,15 +136,6 @@ msgstr "创建配置备份"
 
 msgid "Delete backup"
 msgstr "删除备份"
-
-msgid "Clear backups"
-msgstr "清空备份"
-
-msgid "This deletes every backup in the history above, including automatic and legacy backups."
-msgstr "将删除上方记录中的所有备份, 包括自动备份和旧版备份."
-
-msgid "Permanently delete all backups from the router? This cannot be undone."
-msgstr "确定从路由器永久删除所有备份? 此操作不可撤销."
 
 msgid "Permanently delete this backup from the router?"
 msgstr "确定从路由器永久删除这份备份?"

@@ -135,16 +135,7 @@ return view.extend({
 		var message = E('span', { 'class': 'agh-backup-status', 'role': 'status' });
 		var list = E('ol', { 'class': 'agh-backup-timeline' });
 		var empty = E('p', { 'class': 'agh-backup-empty' }, _('No backups yet.'));
-		var clearBackupsButton = E('button', {
-			'class': 'btn cbi-button cbi-button-remove', 'type': 'button',
-			'click': function() {
-				if (!history || !history.entries || !history.entries.length)
-					return;
-				confirmAction('clear', '', _('Clear backups'),
-					_('This deletes every backup in the history above, including automatic and legacy backups.'),
-					_('Permanently delete all backups from the router? This cannot be undone.'));
-			}
-		}, _('Clear backups'));
+		var backupPath = E('p', { 'class': 'agh-backup-path', 'hidden': 'hidden' });
 
 		function updateControls() {
 			var writable = !readonly && history != null;
@@ -158,13 +149,12 @@ return view.extend({
 			setControl(restoreCoreButton, entries.some(function(entry) { return entry.has_core; }));
 			setControl(restoreConfigButton, entries.some(function(entry) { return entry.has_config; }));
 			setControl(deleteBackupButton, entries.length > 0);
-			setControl(clearBackupsButton, entries.length > 0);
 			createCore.title = history && !history.core_exists ? components.core.missing : '';
 			createConfig.title = history && !history.config_exists ? components.config.missing : '';
 		}
 
 		function confirmAction(action, id, label, description, question) {
-			var buttonClass = action === 'delete' || action === 'clear' ? 'cbi-button-remove' : 'cbi-button-apply';
+			var buttonClass = action === 'delete' ? 'cbi-button-remove' : 'cbi-button-apply';
 			ui.showModal(label, [
 				E('p', {}, [description]),
 				E('p', {}, [question]),
@@ -254,6 +244,13 @@ return view.extend({
 					list.replaceChildren(...entries.map(renderEntry));
 				}
 				empty.hidden = entries.length > 0;
+				if (entries.length && result.backup_dir) {
+					backupPath.textContent = _('Backup location') + ': ' + result.backup_dir;
+					backupPath.hidden = false;
+				} else {
+					backupPath.textContent = '';
+					backupPath.hidden = true;
+				}
 				var text = errorLabels[result.state] || '';
 				if (result.detail)
 					text += (text ? ': ' : '') + _(result.detail, 'Core update log');
@@ -270,6 +267,8 @@ return view.extend({
 				message.textContent = text;
 			} else {
 				empty.hidden = true;
+				backupPath.hidden = true;
+				backupPath.textContent = '';
 				message.textContent = _('Unable to read backup history');
 			}
 			updateControls();
@@ -325,14 +324,15 @@ return view.extend({
 				E('div', { 'class': 'agh-backup-content' }, [
 					E('div', { 'class': 'agh-backup-summary' }, [
 						E('p', { 'class': 'agh-backup-description' },
-							_('Before a core update, the core and YAML configuration are backed up together. The latest 3 automatic backups, 5 manual core backups, and 5 manual YAML backups are kept.')),
+							_('Before a core update, the core and YAML configuration are backed up together. The latest 3 automatic backups, 3 manual core backups, and 3 manual YAML backups are kept.')),
 						message
 					]),
 					E('div', { 'class': 'agh-backup-layout' }, [list]),
 					empty,
+					backupPath,
 					E('div', { 'class': 'agh-backup-toolbar' }, [
 						createConfig, createCore, restoreCoreButton, restoreConfigButton,
-						deleteBackupButton, clearBackupsButton
+						deleteBackupButton
 					])
 				])
 			])
