@@ -196,6 +196,7 @@ return view.extend({
 		var page = E('div', { 'class': 'agh-page' }, [
 			E('link', { 'rel': 'stylesheet', 'href': L.resource('view/adguardhome/compact.css') }),
 			E('div', { 'class': 'cbi-section agh-compact-card agh-manual-card' }, [
+				E('h3', {}, _('Manual Config')),
 				editorWrap,
 				E('div', { 'class': 'agh-manual-toolbar' }, [
 					passwordPanel,

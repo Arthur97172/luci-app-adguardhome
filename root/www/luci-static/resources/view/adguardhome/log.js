@@ -143,7 +143,7 @@ return view.extend({
 			}
 
 			var clearButton = E('button', {
-				'class': 'btn cbi-button cbi-button-apply', 'type': 'button'
+				'class': 'btn cbi-button cbi-button-remove', 'type': 'button'
 			}, _('dellog'));
 			var refreshButton = E('button', {
 				'class': 'btn cbi-button', 'type': 'button'
@@ -213,6 +213,7 @@ return view.extend({
 
 			var settingsCard = settingsNode.querySelector('.cbi-section');
 			settingsCard.classList.add('agh-compact-card', 'agh-log-view');
+			settingsCard.insertBefore(E('h3', {}, _('Runtime Log')), settingsCard.firstChild);
 			var settingsFields = settingsCard.querySelector('.cbi-section-node');
 			var logFileField = settingsFields.querySelector('.cbi-value');
 			var logPath = logFileField.querySelector('input[type="text"]');

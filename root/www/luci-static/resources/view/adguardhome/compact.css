@@ -244,6 +244,30 @@
 	margin-top: 0.25rem;
 }
 
+/* Basic settings: the form rows follow the same rhythm as the status rows. */
+.agh-base-card > h3 {
+	padding-bottom: 0.4rem;
+}
+
+.agh-base-card .cbi-section-node {
+	padding: 0 1.25rem 1.5rem;
+	box-sizing: border-box;
+}
+
+.agh-page .agh-base-card .cbi-value {
+	padding-top: 0.65rem;
+	padding-bottom: 0.65rem;
+}
+
+.agh-base-card .cbi-value + .cbi-value {
+	border-top: 1px solid var(--agh-border);
+}
+
+.agh-page .cbi-value-title {
+	color: var(--agh-muted);
+	font-weight: 500;
+}
+
 .agh-compact-card .agh-toolbar {
 	display: flex;
 	align-items: center;
@@ -324,12 +348,16 @@
 	margin: 0.6rem 0 0;
 }
 
+.agh-service-status:empty {
+	display: none;
+}
+
 /* ------------------------------------------------------------------ */
-/* overview layout                                                      */
+/* surface cards shared by every tab                                    */
 /* ------------------------------------------------------------------ */
 
-.agh-overview .agh-status-card,
-.agh-overview .agh-compact-card {
+.agh-page .agh-status-card,
+.agh-page .agh-compact-card {
 	border: 1px solid var(--agh-border);
 	border-radius: 16px;
 	background: var(--agh-bg);
@@ -337,11 +365,11 @@
 	overflow: hidden;
 }
 
-.agh-overview .agh-status-card {
+.agh-page .agh-status-card {
 	margin-bottom: 0.9rem;
 }
 
-.agh-overview .agh-compact-card > h3 {
+.agh-page .agh-compact-card > h3 {
 	display: flex;
 	align-items: center;
 	gap: 0.55em;
@@ -353,7 +381,7 @@
 	color: var(--agh-strong);
 }
 
-.agh-overview .agh-compact-card > h3::before {
+.agh-page .agh-compact-card > h3::before {
 	content: '';
 	flex: none;
 	width: 0.22rem;
@@ -361,6 +389,10 @@
 	border-radius: 999px;
 	background: var(--agh-accent);
 }
+
+/* ------------------------------------------------------------------ */
+/* overview layout                                                      */
+/* ------------------------------------------------------------------ */
 
 .agh-overview-grid {
 	display: grid;
@@ -374,7 +406,19 @@
 }
 
 .agh-overview .agh-status-caption {
+	display: inline-flex;
+	align-items: center;
 	font-size: 1.05rem;
+}
+
+.agh-overview .agh-status-caption::before {
+	content: '';
+	flex: none;
+	width: 0.22rem;
+	height: 1.05em;
+	margin-right: 0.55em;
+	border-radius: 999px;
+	background: var(--agh-accent);
 }
 
 .agh-overview .agh-status-rows {
@@ -474,7 +518,12 @@
 /* ------------------------------------------------------------------ */
 
 .agh-log-view {
-	padding: 0.6em;
+	padding: 0 1.25rem 1.2rem;
+	box-sizing: border-box;
+}
+
+.agh-log-view > h3 {
+	padding-bottom: 0.8rem;
 }
 
 .agh-log-view textarea.agh-log-area {
@@ -484,13 +533,32 @@
 	min-height: 10rem;
 	box-sizing: border-box;
 	resize: none;
-	margin: 0 0 0.6em;
+	margin: 0 0 0.85em;
+	padding: 0.75rem;
+	border: 1px solid var(--agh-border);
+	border-radius: 10px;
+	background: var(--agh-surface);
+	color: var(--agh-text);
+	font-family: ui-monospace, "SFMono-Regular", "SF Mono", Menlo, Consolas, monospace;
+	font-size: 0.82rem;
+	line-height: 1.55;
+	tab-size: 4;
 }
 
 .agh-toggle-label {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.35em;
+	padding: 0.35em 0.7em;
+	border: 1px solid var(--agh-border);
+	border-radius: 999px;
+	background: var(--agh-surface);
+	font-size: 0.85em;
+	cursor: pointer;
+}
+
+.agh-toggle-label:hover {
+	border-color: var(--agh-border-strong);
 }
 
 /* Argon offsets checkboxes that sit inside a label (`position: relative;
@@ -512,7 +580,7 @@
 
 /* Space between the toggle row and the log actions below it. */
 .agh-log-actions {
-	margin-top: 0.5em;
+	margin-top: 0.85em;
 }
 
 /* Keep the log file caption and its input on one line, left aligned with
@@ -550,6 +618,7 @@
 	justify-content: space-between;
 	flex-wrap: wrap;
 	gap: 0.5rem 1rem;
+	margin-top: 0.85rem;
 	padding: 0;
 }
 
@@ -579,7 +648,25 @@
 /* ------------------------------------------------------------------ */
 
 .agh-manual-card {
-	padding: 0.6em;
+	padding: 0 1.25rem 1.2rem;
+	box-sizing: border-box;
+}
+
+.agh-manual-card > h3 {
+	padding-bottom: 0.75rem;
+}
+
+.agh-password-controls {
+	flex-wrap: wrap;
+	padding: 0.55rem 0.7rem;
+	border: 1px solid var(--agh-border);
+	border-radius: 10px;
+	background: var(--agh-surface);
+}
+
+.agh-password-controls > label {
+	color: var(--agh-muted);
+	font-size: 0.85rem;
 }
 
 .agh-editor-wrap {
@@ -667,14 +754,23 @@
 	padding: 0.75rem 1.25rem 1.2rem;
 }
 
+.agh-backup-card > h3 {
+	padding-bottom: 0.55rem;
+}
+
 .agh-backup-summary > .agh-backup-description {
 	margin: 0;
 	padding: 0;
+	color: var(--agh-muted);
+	font-size: 0.9rem;
+	line-height: 1.6;
 }
 
 .agh-backup-status:not(:empty) {
 	display: block;
 	margin-top: 0.4rem;
+	color: var(--agh-muted);
+	font-size: 0.9rem;
 }
 
 .agh-backup-layout {
@@ -755,17 +851,18 @@
 	align-items: center;
 	gap: 0.55rem 0.65rem;
 	position: relative;
-	padding: 0.55rem 0 0.55rem 1.4rem;
+	padding: 0.65rem 0.5rem 0.65rem 1.4rem;
+	border-radius: 10px;
 	list-style: none;
 }
 
 .agh-backup-entry + .agh-backup-entry {
-	border-top: 1px solid rgba(128, 128, 128, 0.15);
+	border-top: 1px solid var(--agh-border);
 }
 
 .agh-backup-entry:hover,
 .agh-backup-entry:focus-within {
-	background-color: rgba(128, 128, 128, 0.08);
+	background-color: var(--agh-surface);
 }
 
 .agh-backup-entry::before,
@@ -829,23 +926,46 @@
 	vertical-align: middle;
 }
 
+.agh-backup-source {
+	color: var(--agh-muted);
+	font-size: 0.85rem;
+}
+
 .agh-backup-file {
 	display: inline-block;
-	border-radius: 0.3rem;
-	padding: 0.1rem 0.45rem;
-	background: var(--agh-neutral-soft);
+	border: 1px solid var(--agh-border);
+	border-radius: 999px;
+	padding: 0.1rem 0.6rem;
+	background: var(--agh-surface-2);
+	font-size: 0.85rem;
 	overflow-wrap: anywhere;
 }
 
 .agh-backup-empty {
-	opacity: 0.8;
-	margin: 1.35rem 0 0.2rem;
+	margin: 0.85rem 0 0;
+	padding: 1.1rem;
+	border: 1px dashed var(--agh-border-strong);
+	border-radius: 10px;
+	text-align: center;
+	color: var(--agh-muted);
 }
 
 @media (max-width: 760px) {
 	.agh-backup-content,
 	.agh-card-content {
 		padding: 0.75rem;
+	}
+
+	.agh-page .agh-compact-card > h3 {
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
+	}
+
+	.agh-base-card .cbi-section-node,
+	.agh-manual-card,
+	.agh-log-view {
+		padding-left: 0.75rem;
+		padding-right: 0.75rem;
 	}
 }
 
