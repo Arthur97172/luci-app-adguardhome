@@ -8,6 +8,8 @@
 
 > 本插件不包含 AdGuard Home 核心二进制文件。可以首次在「概览 → 内核操作」中下载官方核心，也可以手动放置或上传核心文件。官方核心项目地址：<https://github.com/AdguardTeam/AdGuardHome>。
 
+![概览页界面](screenshot.png)
+
 ## 安装
 
 ### 从 Releases 安装
