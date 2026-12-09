@@ -679,28 +679,6 @@
 	.agh-backup-content {
 		padding: 0.75rem;
 	}
-	.agh-backup-layout {
-		grid-template-columns: [core] minmax(0, 1fr) [config] minmax(0, 1fr) [both] max-content [delete] max-content;
-		width: 100%;
-		max-width: 30rem;
-		column-gap: 0.5rem;
-	}
-	.agh-backup-content .agh-backup-row {
-		row-gap: 0.5rem;
-		padding-left: 1.1rem;
-	}
-	.agh-backup-info {
-		grid-column: 1 / -1;
-	}
-}
-
-@media (max-width: 480px) {
-	.agh-backup-layout {
-		grid-template-columns: [core] minmax(0, 1fr) [config] minmax(0, 1fr) [delete] max-content;
-	}
-	.agh-backup-row > [data-action="restore-both"] {
-		grid-column: core / delete;
-	}
 }
 
 /* ------------------------------------------------------------------ */
