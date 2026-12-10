@@ -2,7 +2,6 @@
 'require view';
 'require form';
 'require rpc';
-'require view/adguardhome/status as status';
 
 var callInterfaces = rpc.declare({
 	object: 'luci.adguardhome',
@@ -57,13 +56,6 @@ return view.extend({
 		s.renderContents = function(cfgsections, nodes) {
 			var card = form.TypedSection.prototype.renderContents.call(this, cfgsections, nodes);
 			card.classList.add('agh-compact-card', 'agh-base-card');
-			var label = 'LuCI AdGuard Home ' + status.pluginVersion;
-			card.appendChild(E('div', { 'class': 'agh-plugin-version' }, E('a', {
-				'href': status.repositoryURL,
-				'target': '_blank',
-				'rel': 'noopener noreferrer',
-				'aria-label': 'GitHub · ' + label
-			}, E('span', { 'class': 'agh-plugin-label' }, label))));
 			return card;
 		};
 

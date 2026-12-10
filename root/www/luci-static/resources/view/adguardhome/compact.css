@@ -214,20 +214,15 @@
 	margin-bottom: 0.75rem;
 }
 
-.agh-base-card {
-	position: relative;
-}
-
 .agh-plugin-version {
-	--agh-version-inset: 14px;
-	position: absolute;
-	right: var(--agh-version-inset);
-	bottom: 0;
 	display: flex;
-	height: var(--agh-version-inset);
-	font-size: calc(var(--agh-version-inset) * 0.65);
+	justify-content: flex-end;
+	align-items: center;
+	margin-top: 0.45rem;
+	padding: 0 14px;
+	font-size: 0.85rem;
 	font-weight: 400;
-	line-height: 1;
+	line-height: 1.4;
 	white-space: nowrap;
 	-webkit-text-size-adjust: 100%;
 	text-size-adjust: 100%;
@@ -1100,7 +1095,7 @@
 	}
 
 	.agh-plugin-version {
-		--agh-version-inset: 12px;
+		padding: 0 12px;
 	}
 
 	.agh-plugin-label {

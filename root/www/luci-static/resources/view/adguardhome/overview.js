@@ -355,6 +355,8 @@ return view.extend({
 		forceButton.addEventListener('click', function() { return startUpdate(true); });
 		poll.add(refreshUpdate, 3);
 
+		var pluginLabel = 'LuCI AdGuard Home ' + status.pluginVersion;
+
 		return E('div', { 'class': 'agh-page agh-overview' }, [
 			E('link', { 'rel': 'stylesheet', 'href': L.resource('view/adguardhome/compact.css') }),
 			statusView.node,
@@ -373,7 +375,13 @@ return view.extend({
 						logOptions, updateLog
 					])
 				])
-			])
+			]),
+			E('div', { 'class': 'agh-plugin-version agh-overview-version' }, E('a', {
+				'href': status.repositoryURL,
+				'target': '_blank',
+				'rel': 'noopener noreferrer',
+				'aria-label': 'GitHub · ' + pluginLabel
+			}, E('span', { 'class': 'agh-plugin-label' }, pluginLabel)))
 		]);
 	}
 });
