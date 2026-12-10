@@ -358,10 +358,17 @@ return baseclass.extend({
 		}
 
 		function matches(info, running, target) {
-			return !info.busy && info.mode === target.mode && info.enabled === target.enabled &&
-				info.applied_enabled === target.enabled && running === target.enabled &&
-				(!target.enabled || info.applied_mode === target.mode) &&
-				info.redirected === (target.enabled && target.mode !== 'none');
+			if (info.busy || info.mode !== target.mode || info.enabled !== target.enabled ||
+			    running !== target.enabled)
+				return false;
+			// "不接管 DNS" needs no rules. On the first start there is no YAML yet,
+			// so the init script records old_enabled as 0 and the redirect layer
+			// never catches up until a mode is applied again. The actual redirect
+			// flag is what matters here, not that bookkeeping.
+			if (target.enabled ? target.mode !== 'none' && (!info.applied_enabled || info.applied_mode !== target.mode)
+			                   : info.applied_enabled)
+				return false;
+			return info.redirected === (target.enabled && target.mode !== 'none');
 		}
 
 		function refreshStatus() {
@@ -377,7 +384,9 @@ return baseclass.extend({
 				if (onState)
 					onState(info, running);
 				// Recover switching feedback after navigation or an apply from another page.
-				if (!pending && (info.busy || info.mode !== info.applied_mode || info.enabled !== info.applied_enabled))
+				// An enabled/applied_enabled mismatch alone is not a pending switch: the
+				// init script records old_enabled as 0 when it first starts without a config.
+				if (!pending && (info.busy || info.mode !== info.applied_mode))
 					beginSwitch(info);
 				if (pending) {
 					stable = matches(info, running, pending) ? stable + 1 : 0;
