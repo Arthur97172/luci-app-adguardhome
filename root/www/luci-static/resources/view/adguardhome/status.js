@@ -260,23 +260,51 @@ return baseclass.extend({
 				state === false ? 'agh-badge--bad' : 'agh-badge--neutral');
 		}
 
-		function refreshCore() {
+		var coreRequest = 0;
+
+		function readCoreInfo(retrying) {
+			var request = ++coreRequest;
 			return callCoreInfo().then(function(info) {
-				if (!info.core_exists)
-					setBadge(coreBadge, _('no core'), false);
-				else if (!info.version)
-					setBadge(coreBadge, _('core error'), false);
-				else
-					setBadge(coreBadge, info.version, true);
+				if (request !== coreRequest)
+					return;
 
 				if (info.config_exists)
 					setBadge(configBadge, _('config file exists'), true);
 				else
 					setBadge(configBadge, _('no config'), false);
+
+				if (!info.core_exists) {
+					setBadge(coreBadge, _('no core'), false);
+					return;
+				}
+
+				if (info.version) {
+					setBadge(coreBadge, info.version, true);
+					return;
+				}
+
+				// 一次探测失败可能只是因为核心正忙 (更新、恢复或刚启动). 先显示中性状态
+				// 并重试一次, 避免把临时失败当成核心损坏.
+				if (!retrying) {
+					setBadge(coreBadge, _('Reading core version...'), 'pending');
+					return new Promise(function(resolve) { window.setTimeout(resolve, 1200); }).then(function() {
+						if (request !== coreRequest)
+							return;
+						return readCoreInfo(true);
+					});
+				}
+
+				setBadge(coreBadge, _('core error'), false);
 			}).catch(function() {
+				if (request !== coreRequest)
+					return;
 				setBadge(coreBadge, _('Status unavailable'), null);
 				setBadge(configBadge, _('Status unavailable'), null);
 			});
+		}
+
+		function refreshCore() {
+			return readCoreInfo(false);
 		}
 
 		var storageKey = 'adguardhome.pendingSwitch';

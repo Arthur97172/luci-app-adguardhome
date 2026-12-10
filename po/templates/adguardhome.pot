@@ -577,6 +577,9 @@ msgstr ""
 msgid "Status unavailable"
 msgstr ""
 
+msgid "Reading core version..."
+msgstr ""
+
 msgid "reverse"
 msgstr ""
 

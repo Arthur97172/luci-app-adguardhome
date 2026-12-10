@@ -577,6 +577,9 @@ msgstr "获取数据中..."
 msgid "Status unavailable"
 msgstr "状态不可用"
 
+msgid "Reading core version..."
+msgstr "正在读取核心版本…"
+
 msgid "reverse"
 msgstr "逆序"
 
